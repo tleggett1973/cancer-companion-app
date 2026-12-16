@@ -1,0 +1,30 @@
+/* Modernist base tokens. ThemeRoot overwrites the color variables at runtime for the chosen theme. */
+:root {
+  --color-bg: #f3f2f2;
+  --color-surface: #eae9e9;
+  --color-text: #201e1d;
+  --color-accent: #ec3013;
+  --color-divider: rgba(32, 30, 29, 0.4);
+  --color-neutral-300: #d7d3d3;
+  --color-neutral-600: #7d7979;
+  --color-neutral-700: #605d5d;
+  --color-accent-100: #fde4de;
+  --color-accent-400: #ff9783;
+  --color-accent-600: #dd2b0f;
+  --color-accent-700: #ae1800;
+  --color-on-accent: #ffffff;
+  --font-heading: "Archivo", system-ui, sans-serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+}
+
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); }
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 800; }
+a { color: var(--color-accent-700); }
+a:hover { color: var(--color-accent); }
+::selection { background: var(--color-accent-100); }
+
+/* Content photographs print in black and white. */
+.grayscale { filter: grayscale(1) contrast(1.08); }
+
+.skip-link { position: fixed; left: -9999px; top: 8px; z-index: 2000; background: var(--color-text); color: var(--color-bg); padding: 10px 14px; font-weight: 700; text-decoration: none; }
+.skip-link:focus { left: 8px; color: var(--color-bg); }
