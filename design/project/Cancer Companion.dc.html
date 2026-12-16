@@ -1143,7 +1143,7 @@ class Component extends DCLogic {
     ...(() => { let a = {}; try { a = JSON.parse(localStorage.getItem('cc-v1-appearance')) || {}; } catch (e) {} return { themeId: a.themeId || 'modernist', appearance: a.appearance || 'light' }; })(),
     ...(() => { let p = null; try { p = JSON.parse(localStorage.getItem('cc-v1-profile')); } catch (e) {} p = p && p.name ? p : { name: 'Stephanie Gregory', email: 'stephanie.gregory@example.com', avatar: null }; return { profile: p, profileForm: { name: p.name, email: p.email } }; })(),
     profileErr: {}, profileSaving: false, avatarBusy: false,
-    ...(() => { let c; try { c = JSON.parse(localStorage.getItem('cc-v1-caregiver')); } catch (e) {} c = c && c.removed ? null : c && c.name ? c : { name: 'Marco Gregory', email: 'marco.gregory@example.com', avatar: null }; return { caregiver: c, cgForm: { name: c ? c.name : '', email: c ? c.email : '' } }; })(),
+    ...(() => { let c; try { c = JSON.parse(localStorage.getItem('cc-v1-caregiver')); } catch (e) {} c = c && c.removed ? null : c && c.name ? c : { name: 'Tisha Leggett', email: 'tisha.leggett@example.com', avatar: null }; return { caregiver: c, cgForm: { name: c ? c.name : '', email: c ? c.email : '' } }; })(),
     cgErr: {}, cgSaving: false, cgAvatarBusy: false, cgAdding: false,
     ...(() => { let sec = null; try { sec = JSON.parse(localStorage.getItem('cc-v1-security')); } catch (e) {} return { security: sec && sec.hash ? sec : null }; })(),
     pwOpen: false, pwForm: { current: '', next: '', confirm: '' }, pwErr: {}, pwShow: false, pwSaving: false,
