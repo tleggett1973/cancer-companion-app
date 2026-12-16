@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="_ds/modernist-9a271b0e-6a91-4ea5-912d-637a691c66e0/styles.css">
+<script src="cc-data.js"></script>
+<script src="cc-mealdb.js"></script>
+<script src="image-slot.js"></script>
+<style>body{margin:0;background:var(--color-bg)}a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}</style>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ec3013"></rect><text x="30" y="64" font-family="Archivo, sans-serif" font-weight="800" font-size="34" fill="#f3f2f2">CC</text></svg></template>
+</helmet>
+<x-import component-from-global-scope="CCThemeRoot" from="./cc-theme.js" theme-id="{{ themeId }}" mode="{{ resolvedMode }}" hint-size="100%,100vh">
+<div style="min-height:100vh;display:flex;align-items:stretch;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)">
+<a href="#main" style="position:fixed;left:-9999px;top:8px;z-index:2000;background:var(--color-text);color:var(--color-bg);padding:10px 14px;font-weight:700;text-decoration:none" style-focus="left:8px">Skip to content</a>
+
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Main" style="width:256px;flex:none;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;border-right:2px solid var(--color-divider);overflow-y:auto">
+  <div style="padding:24px 20px 20px;display:flex;align-items:flex-start;gap:12px;border-bottom:2px solid var(--color-divider)">
+    <div style="width:14px;height:14px;background:var(--color-accent);margin-top:4px;flex:none"></div>
+    <div style="min-width:0">
+      <div style="font-family:var(--font-heading);font-weight:800;font-size:21px;line-height:1.02;letter-spacing:-0.02em">Cancer<br>Companion</div>
+      <div style="font-size:12px;color:var(--color-neutral-700);margin-top:8px">{{ roleLine }}</div>
+    </div>
+  </div>
+  <div style="padding:8px 0">
+    <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="7">
+      <x-import component-from-global-scope="MaterialUI.ListItemButton" selected="{{ n.active }}" on-click="{{ n.go }}" aria-current="{{ n.current }}" hint-size="100%,48px">
+        <div style="display:flex;align-items:center;gap:14px;width:100%;padding:4px 4px">
+          <x-import component-from-global-scope="CCIcon" icon="{{ n.icon }}" size="20" hint-size="20px,20px"></x-import>
+          <span style="font-weight:700;font-size:15px;flex:1">{{ n.label }}</span>
+          <sc-if value="{{ n.hasBadge }}" hint-placeholder-val="{{ false }}"><span aria-label="{{ n.badgeLabel }}" style="min-width:22px;height:22px;padding:0 6px;background:var(--color-accent);color:var(--color-on-accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ n.badge }}</span></sc-if>
+        </div>
+      </x-import>
+    </sc-for>
+  </div>
+  <div style="margin-top:auto;border-top:2px solid var(--color-divider);padding:8px 0">
+    <x-import component-from-global-scope="MaterialUI.ListItemButton" on-click="{{ openSettings }}" aria-haspopup="dialog" hint-size="100%,48px">
+      <div style="display:flex;align-items:center;gap:14px;width:100%;padding:4px">
+        <x-import component-from-global-scope="MaterialUI.Avatar" variant="square" src="{{ avatarSrc }}" alt="" sx="{{ sxAvatarSm }}" hint-size="28px,28px">{{ initials }}</x-import>
+        <span style="font-weight:700;font-size:15px;flex:1">Settings</span>
+        <x-import component-from-global-scope="CCIcon" icon="settings" size="18" hint-size="18px,18px"></x-import>
+      </div>
+    </x-import>
+  </div>
+  <div style="padding:20px;border-top:2px solid var(--color-divider);font-size:13px;line-height:1.45">
+    <div style="font-weight:800;margin-bottom:4px;color:var(--color-accent-700)">Urgent symptoms?</div>
+    <div>A fever of 100.4°F or higher, trouble breathing, or new confusion: call your oncology team now, day or night. For emergencies, call 911.</div>
+  </div>
+</nav>
+</sc-if>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column">
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+  <x-import component-from-global-scope="MaterialUI.AppBar" position="sticky" hint-size="100%,56px">
+    <x-import component-from-global-scope="MaterialUI.Toolbar" hint-size="100%,56px">
+      <div style="display:flex;align-items:center;gap:10px;width:100%">
+        <x-import component-from-global-scope="MaterialUI.IconButton" edge="start" aria-label="Open menu" on-click="{{ openDrawer }}" hint-size="40px,40px"><x-import component-from-global-scope="CCIcon" icon="menu" size="22" hint-size="22px,22px"></x-import></x-import>
+        <div style="width:10px;height:10px;background:var(--color-accent);flex:none"></div>
+        <div style="font-family:var(--font-heading);font-weight:800;font-size:17px;letter-spacing:-0.01em;flex:1">{{ viewTitle }}</div>
+        <x-import component-from-global-scope="MaterialUI.IconButton" edge="end" aria-label="Settings" aria-haspopup="dialog" on-click="{{ openSettings }}" hint-size="40px,40px"><x-import component-from-global-scope="CCIcon" icon="settings" size="22" hint-size="22px,22px"></x-import></x-import>
+      </div>
+    </x-import>
+  </x-import>
+</sc-if>
+
+<main id="main" tabIndex="-1" style="flex:1;width:100%;max-width:1180px;padding:clamp(20px,4vw,48px) clamp(16px,4vw,48px) 112px;outline:none">
+
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+  <div aria-busy="true" aria-label="Loading your companion" style="display:flex;flex-direction:column;gap:16px">
+    <x-import component-from-global-scope="MaterialUI.Skeleton" variant="text" width="30%" height="{{ 24 }}" hint-size="30%,24px"></x-import>
+    <x-import component-from-global-scope="MaterialUI.Skeleton" variant="text" width="55%" height="{{ 64 }}" hint-size="55%,64px"></x-import>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+      <x-import component-from-global-scope="MaterialUI.Skeleton" variant="rectangular" height="{{ 220 }}" hint-size="100%,220px"></x-import>
+      <x-import component-from-global-scope="MaterialUI.Skeleton" variant="rectangular" height="{{ 220 }}" hint-size="100%,220px"></x-import>
+      <x-import component-from-global-scope="MaterialUI.Skeleton" variant="rectangular" height="{{ 220 }}" hint-size="100%,220px"></x-import>
+    </div>
+  </div>
+</sc-if>
+
+<!-- TODAY -->
+<sc-if value="{{ v.today }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="CCErrorBoundary" label="Today" hint-size="100%,600px">
+<div data-screen-label="Today" style="display:flex;flex-direction:column;gap:28px">
+  <header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px">
+    <div style="min-width:0">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)">{{ todayLabel }}</div>
+      <h1 style="margin:6px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.04;letter-spacing:-0.025em">{{ greeting }}</h1>
+      <p style="margin:10px 0 0;color:var(--color-neutral-700);font-size:16px;max-width:52ch;text-wrap:pretty">{{ greetingSub }}</p>
+    </div>
+    <x-import component-from-global-scope="MaterialUI.ToggleButtonGroup" value="{{ role }}" exclusive="{{ true }}" on-change="{{ setRole }}" size="small" aria-label="Who is using the app" hint-size="260px,40px">
+      <x-import component-from-global-scope="MaterialUI.ToggleButton" value="patient" hint-size="120px,40px">I’m the patient</x-import>
+      <x-import component-from-global-scope="MaterialUI.ToggleButton" value="caregiver" disabled="{{ noCaregiver }}" hint-size="120px,40px">{{ cgRoleLabel }}</x-import>
+    </x-import>
+  </header>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2px;background:var(--color-divider);border:2px solid var(--color-divider)">
+    <section aria-labelledby="ci-h" style="background:var(--color-bg);padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)"><x-import component-from-global-scope="CCIcon" icon="journal" size="16" hint-size="16px,16px"></x-import>Daily check-in</div>
+      <sc-if value="{{ hasToday }}" hint-placeholder-val="{{ false }}">
+        <h2 id="ci-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.02em">{{ todaySummary.moodLine }}</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider)">
+          <div style="padding:12px 0"><div style="font-size:12px;color:var(--color-neutral-700);font-weight:600">Pain</div><div style="font-weight:800;font-size:24px">{{ todaySummary.pain }}<span style="font-size:13px;font-weight:600;color:var(--color-neutral-700)"> /10</span></div></div>
+          <div style="padding:12px 0 12px 12px;border-left:2px solid var(--color-divider)"><div style="font-size:12px;color:var(--color-neutral-700);font-weight:600">Energy</div><div style="font-weight:800;font-size:24px">{{ todaySummary.energy }}<span style="font-size:13px;font-weight:600;color:var(--color-neutral-700)"> /10</span></div></div>
+          <div style="padding:12px 0 12px 12px;border-left:2px solid var(--color-divider)"><div style="font-size:12px;color:var(--color-neutral-700);font-weight:600">Sleep</div><div style="font-weight:800;font-size:24px">{{ todaySummary.sleep }}<span style="font-size:13px;font-weight:600;color:var(--color-neutral-700)"> h</span></div></div>
+        </div>
+        <div style="font-size:14px;color:var(--color-neutral-700)">{{ todaySummary.symptomsText }}</div>
+        <div style="margin-top:auto"><x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" on-click="{{ startCheckin }}" hint-size="140px,40px">Edit check-in</x-import></div>
+      </sc-if>
+      <sc-if value="{{ noToday }}" hint-placeholder-val="{{ true }}">
+        <h2 id="ci-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.02em">{{ checkinPrompt }}</h2>
+        <p style="margin:0;color:var(--color-neutral-700);font-size:15px;text-wrap:pretty">Seven quick steps, about two minutes. Each entry adds to a record you can share with the care team.</p>
+        <div style="margin-top:auto"><x-import component-from-global-scope="MaterialUI.Button" variant="contained" on-click="{{ startCheckin }}" hint-size="180px,40px"><span style="display:flex;align-items:center;gap:10px">Start check-in<x-import component-from-global-scope="CCIcon" icon="arrow" size="18" hint-size="18px,18px"></x-import></span></x-import></div>
+      </sc-if>
+    </section>
+
+    <section aria-labelledby="rem-h" style="background:var(--color-bg);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)"><x-import component-from-global-scope="CCIcon" icon="bell" size="16" hint-size="16px,16px"></x-import>Today’s reminders</div>
+      <h2 id="rem-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.02em">{{ doneCount }} of {{ todayCount }} done</h2>
+      <x-import component-from-global-scope="MaterialUI.LinearProgress" variant="determinate" value="{{ remPct }}" aria-label="Reminders completed today" hint-size="100%,4px"></x-import>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ todayRemsShort }}" as="r" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--color-divider);min-height:48px">
+            <x-import component-from-global-scope="MaterialUI.Checkbox" checked="{{ r.done }}" on-change="{{ r.toggle }}" input-props="{{ r.inputProps }}" hint-size="42px,42px"></x-import>
+            <div style="width:62px;flex:none;font-weight:800;font-size:13px">{{ r.timeLabel }}</div>
+            <div style="min-width:0;flex:1;font-size:14px;font-weight:600;text-decoration:{{ r.strike }};color:{{ r.ink }}">{{ r.title }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:auto"><x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ goReminders }}" hint-size="160px,40px"><span style="display:flex;align-items:center;gap:8px">All reminders<x-import component-from-global-scope="CCIcon" icon="chevron" size="16" hint-size="16px,16px"></x-import></span></x-import></div>
+    </section>
+
+    <section aria-labelledby="up-h" style="background:var(--color-bg);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)"><x-import component-from-global-scope="CCIcon" icon="calendar" size="16" hint-size="16px,16px"></x-import>Coming up</div>
+      <h2 id="up-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.02em">{{ upcomingHead }}</h2>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ upcoming3 }}" as="u" hint-placeholder-count="3">
+          <div style="display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--color-divider)">
+            <div style="width:48px;flex:none;text-align:left;border-left:3px solid var(--color-text);padding-left:8px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-neutral-700)">{{ u.mon }}</div>
+              <div style="font-weight:800;font-size:22px;line-height:1">{{ u.day }}</div>
+            </div>
+            <div style="min-width:0">
+              <div style="font-weight:700;font-size:14px;line-height:1.3">{{ u.title }}</div>
+              <div style="font-size:13px;color:var(--color-neutral-700)">{{ u.when }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:auto"><x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" on-click="{{ newAppointment }}" hint-size="170px,40px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="plus" size="16" hint-size="16px,16px"></x-import>Add appointment</span></x-import></div>
+    </section>
+
+    <section aria-labelledby="wk-h" style="background:var(--color-bg);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)"><x-import component-from-global-scope="CCIcon" icon="activity" size="16" hint-size="16px,16px"></x-import>Last 7 days</div>
+      <h2 id="wk-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.02em">{{ weekHead }}</h2>
+      <div role="img" aria-label="{{ weekAria }}" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:120px;border-bottom:2px solid var(--color-text);padding-top:8px">
+        <sc-for list="{{ chart7 }}" as="d" hint-placeholder-count="7">
+          <div style="display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%">
+            <div style="display:flex;gap:2px;align-items:flex-end;justify-content:center;height:100%">
+              <div style="width:40%;max-width:12px;height:{{ d.painH }}px;background:var(--color-accent)"></div>
+              <div style="width:40%;max-width:12px;height:{{ d.energyH }}px;background:var(--color-text)"></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:11px;font-weight:700;color:var(--color-neutral-700)">
+        <sc-for list="{{ chart7 }}" as="d" hint-placeholder-count="7"><div style="text-align:center">{{ d.label }}</div></sc-for>
+      </div>
+      <div style="display:flex;gap:16px;font-size:12px;font-weight:600">
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:var(--color-accent)"></span>Pain</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:var(--color-text)"></span>Energy</span>
+      </div>
+      <div style="margin-top:auto"><x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ goJournal }}" hint-size="140px,40px"><span style="display:flex;align-items:center;gap:8px">Open journal<x-import component-from-global-scope="CCIcon" icon="chevron" size="16" hint-size="16px,16px"></x-import></span></x-import></div>
+    </section>
+
+    <section aria-labelledby="s4-h" style="background:var(--color-bg);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)"><x-import component-from-global-scope="CCIcon" icon="lifebuoy" size="16" hint-size="16px,16px"></x-import>Living with stage IV</div>
+      <h2 id="s4-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.02em">Start here</h2>
+      <div style="display:flex;flex-direction:column;border-top:2px solid var(--color-divider)">
+        <sc-for list="{{ featuredGuides }}" as="g" hint-placeholder-count="2">
+          <x-import component-from-global-scope="MaterialUI.ButtonBase" on-click="{{ g.open }}" aria-label="{{ g.aria }}" hint-size="100%,88px">
+            <div style="display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:14px 0;border-bottom:2px solid var(--color-divider)">
+              <div style="flex:1;min-width:0">
+                <div style="font-weight:800;font-size:16px;line-height:1.25">{{ g.title }}</div>
+                <div style="font-size:13px;color:var(--color-neutral-700);margin-top:4px;line-height:1.45">{{ g.summary }}</div>
+              </div>
+              <x-import component-from-global-scope="CCIcon" icon="arrow" size="18" hint-size="18px,18px"></x-import>
+            </div>
+          </x-import>
+        </sc-for>
+      </div>
+      <div style="margin-top:auto"><x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ goStage4 }}" hint-size="180px,40px"><span style="display:flex;align-items:center;gap:8px">Stage IV resources<x-import component-from-global-scope="CCIcon" icon="chevron" size="16" hint-size="16px,16px"></x-import></span></x-import></div>
+    </section>
+
+    <section aria-labelledby="st-h" style="background:var(--color-text);color:var(--color-bg);padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-300)"><x-import component-from-global-scope="CCIcon" icon="quote" size="16" hint-size="16px,16px"></x-import>From the community</div>
+      <h2 id="st-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:24px;line-height:1.2;letter-spacing:-0.015em;text-wrap:pretty">“{{ storyOfDay.quote }}”</h2>
+      <div style="font-size:13px;color:var(--color-neutral-300)">{{ storyOfDay.name }} · {{ storyOfDay.meta }}</div>
+      <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:8px">
+        <x-import component-from-global-scope="MaterialUI.Button" variant="contained" on-click="{{ goStories }}" hint-size="140px,40px">Read stories</x-import>
+        <x-import component-from-global-scope="MaterialUI.Button" variant="outlined" on-click="{{ goGroups }}" sx="{{ sxOnInk }}" hint-size="190px,40px">Find a group near you</x-import>
+      </div>
+    </section>
+  </div>
+</div>
+</x-import>
+</sc-if>
+
+<!-- JOURNAL -->
+<sc-if value="{{ v.journal }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="CCErrorBoundary" label="Journal" hint-size="100%,600px">
+<div data-screen-label="Journal" style="display:flex;flex-direction:column;gap:28px">
+  <header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+    <div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)">Daily journal</div>
+      <h1 style="margin:6px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.04;letter-spacing:-0.025em">How today went</h1>
+      <p style="margin:10px 0 0;color:var(--color-neutral-700);font-size:16px;max-width:56ch;text-wrap:pretty">{{ journalSub }}</p>
+    </div>
+    <x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" on-click="{{ shareSummary }}" hint-size="230px,40px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="copy" size="16" hint-size="16px,16px"></x-import>Copy 7-day summary</span></x-import>
+  </header>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px;align-items:start">
+    <section aria-labelledby="step-h" style="border:2px solid var(--color-text);min-width:0">
+      <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:20px 20px 16px;border-bottom:2px solid var(--color-divider);display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)"><span>Step {{ stepNum }} of 7</span><span>{{ todayShort }}</span></div>
+          <h2 id="step-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-0.02em">{{ stepTitle }}</h2>
+          <x-import component-from-global-scope="MaterialUI.LinearProgress" variant="determinate" value="{{ stepPct }}" aria-label="Check-in progress" hint-size="100%,4px"></x-import>
+        </div>
+        <div style="padding:24px 20px;display:flex;flex-direction:column;gap:20px;min-height:280px">
+
+          <sc-if value="{{ st.s0 }}" hint-placeholder-val="{{ true }}">
+            <p style="margin:0;font-size:15px;color:var(--color-neutral-700)">{{ moodPrompt }}</p>
+            <x-import component-from-global-scope="MaterialUI.ToggleButtonGroup" value="{{ draft.mood }}" exclusive="{{ true }}" on-change="{{ setMood }}" full-width="{{ true }}" aria-label="Mood" hint-size="100%,48px">
+              <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Rough" hint-size="20%,48px">Rough</x-import>
+              <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Low" hint-size="20%,48px">Low</x-import>
+              <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Okay" hint-size="20%,48px">Okay</x-import>
+              <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Good" hint-size="20%,48px">Good</x-import>
+              <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Great" hint-size="20%,48px">Great</x-import>
+            </x-import>
+            <sc-if value="{{ hasStepError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size:14px;font-weight:700;color:var(--color-accent-700)">{{ stepError }}</div></sc-if>
+            <sc-if value="{{ moodRough }}" hint-placeholder-val="{{ false }}">
+              <x-import component-from-global-scope="MaterialUI.Alert" severity="info" variant="outlined" hint-size="100%,72px">Hard days are part of this. If low mood lasts more than two weeks, mention it to your team. Counseling and medication both help, and the CancerCare helpline (1-800-813-4673) is free.</x-import>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{ st.s1 }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline"><label id="pain-l" style="font-weight:800;font-size:16px">Pain</label><span style="font-weight:800;font-size:16px">{{ draft.pain }}/10 · {{ painWord }}</span></div>
+              <x-import component-from-global-scope="MaterialUI.Slider" value="{{ draft.pain }}" on-change="{{ onPain }}" min="{{ 0 }}" max="{{ 10 }}" step="{{ 1 }}" marks="{{ marks10 }}" aria-labelledby="pain-l" get-aria-value-text="{{ painAria }}" hint-size="100%,48px"></x-import>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline"><label id="energy-l" style="font-weight:800;font-size:16px">Energy</label><span style="font-weight:800;font-size:16px">{{ draft.energy }}/10 · {{ energyWord }}</span></div>
+              <x-import component-from-global-scope="MaterialUI.Slider" value="{{ draft.energy }}" on-change="{{ onEnergy }}" min="{{ 0 }}" max="{{ 10 }}" step="{{ 1 }}" marks="{{ marks10 }}" color="secondary" aria-labelledby="energy-l" hint-size="100%,48px"></x-import>
+              <div style="font-size:13px;color:var(--color-neutral-700)">0 means exhausted, 10 means your usual energy before cancer.</div>
+            </div>
+            <sc-if value="{{ painHigh }}" hint-placeholder-val="{{ false }}">
+              <x-import component-from-global-scope="MaterialUI.Alert" severity="warning" variant="outlined" hint-size="100%,72px">Pain at 7 or higher is worth a call to your care team today. Pain plans can almost always be adjusted.</x-import>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{ st.s2 }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline"><label id="sleep-l" style="font-weight:800;font-size:16px">Hours of sleep</label><span style="font-weight:800;font-size:16px">{{ draft.sleepHours }} h</span></div>
+              <x-import component-from-global-scope="MaterialUI.Slider" value="{{ draft.sleepHours }}" on-change="{{ onSleep }}" min="{{ 0 }}" max="{{ 12 }}" step="{{ 0.5 }}" marks="{{ marks12 }}" color="secondary" aria-labelledby="sleep-l" hint-size="100%,48px"></x-import>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div id="sq-l" style="font-weight:800;font-size:16px">How did it feel?</div>
+              <x-import component-from-global-scope="MaterialUI.ToggleButtonGroup" value="{{ draft.sleepQuality }}" exclusive="{{ true }}" on-change="{{ setSleepQ }}" full-width="{{ true }}" aria-labelledby="sq-l" hint-size="100%,44px">
+                <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Restless" hint-size="25%,44px">Restless</x-import>
+                <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Broken" hint-size="25%,44px">Broken</x-import>
+                <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Okay" hint-size="25%,44px">Okay</x-import>
+                <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Restful" hint-size="25%,44px">Restful</x-import>
+              </x-import>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ st.s3 }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:15px;color:var(--color-neutral-700)">Select anything you noticed today. Skip this step if nothing applies.</p>
+            <div role="group" aria-label="Symptoms" style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ symptomChips }}" as="c" hint-placeholder-count="12">
+                <x-import component-from-global-scope="MaterialUI.Chip" label="{{ c.name }}" on-click="{{ c.toggle }}" variant="{{ c.variant }}" color="{{ c.color }}" aria-pressed="{{ c.pressed }}" hint-size="90px,32px"></x-import>
+              </sc-for>
+            </div>
+            <sc-if value="{{ hasFever }}" hint-placeholder-val="{{ false }}">
+              <x-import component-from-global-scope="MaterialUI.Alert" severity="error" variant="filled" role="alert" hint-size="100%,72px">A fever of 100.4°F (38°C) or higher during treatment can be an emergency. Call your oncology team now, even after hours.</x-import>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{ st.s4 }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div id="ap-l" style="font-weight:800;font-size:16px">Appetite</div>
+              <x-import component-from-global-scope="MaterialUI.ToggleButtonGroup" value="{{ draft.appetite }}" exclusive="{{ true }}" on-change="{{ setAppetite }}" full-width="{{ true }}" aria-labelledby="ap-l" hint-size="100%,44px">
+                <x-import component-from-global-scope="MaterialUI.ToggleButton" value="None" hint-size="25%,44px">None</x-import>
+                <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Little" hint-size="25%,44px">A little</x-import>
+                <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Some" hint-size="25%,44px">Some</x-import>
+                <x-import component-from-global-scope="MaterialUI.ToggleButton" value="Normal" hint-size="25%,44px">Normal</x-import>
+              </x-import>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="font-weight:800;font-size:16px">Meals eaten</div>
+              <div role="group" aria-label="Meals eaten" style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{ mealChips }}" as="c" hint-placeholder-count="4">
+                  <x-import component-from-global-scope="MaterialUI.Chip" label="{{ c.name }}" on-click="{{ c.toggle }}" variant="{{ c.variant }}" color="{{ c.color }}" aria-pressed="{{ c.pressed }}" hint-size="90px,32px"></x-import>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline"><label id="fl-l" style="font-weight:800;font-size:16px">Fluids</label><span style="font-weight:800;font-size:16px">{{ draft.fluids }} cups</span></div>
+              <x-import component-from-global-scope="MaterialUI.Slider" value="{{ draft.fluids }}" on-change="{{ onFluids }}" min="{{ 0 }}" max="{{ 14 }}" step="{{ 1 }}" color="secondary" aria-labelledby="fl-l" hint-size="100%,40px"></x-import>
+              <div style="font-size:13px;color:var(--color-neutral-700)">Soups, smoothies, and popsicles count. Many adults need 8–12 cups a day.</div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ st.s5 }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:15px;color:var(--color-neutral-700)">Pulled from today’s medication reminders. Anything you’ve already marked as taken is checked.</p>
+            <div role="group" aria-label="Medications taken today" style="display:flex;flex-direction:column;border-top:2px solid var(--color-divider)">
+              <sc-for list="{{ medRows }}" as="m" hint-placeholder-count="3">
+                <label style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--color-divider);cursor:pointer">
+                  <x-import component-from-global-scope="MaterialUI.Checkbox" checked="{{ m.checked }}" on-change="{{ m.toggle }}" hint-size="42px,42px"></x-import>
+                  <span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:700;font-size:15px">{{ m.name }}</span><span style="font-size:13px;color:var(--color-neutral-700)">{{ m.detail }}</span></span>
+                </label>
+              </sc-for>
+            </div>
+            <sc-if value="{{ noMeds }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px">No medication reminders today. Add them in Reminders and they’ll show up here.</p></sc-if>
+          </sc-if>
+
+          <sc-if value="{{ st.s6 }}" hint-placeholder-val="{{ false }}">
+            <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;border-top:2px solid var(--color-divider)">
+              <sc-for list="{{ reviewRows }}" as="row" hint-placeholder-count="8">
+                <dt style="padding:10px 16px 10px 0;font-weight:800;font-size:14px;border-bottom:1px solid var(--color-divider)">{{ row.k }}</dt>
+                <dd style="margin:0;padding:10px 0;font-size:14px;border-bottom:1px solid var(--color-divider)">{{ row.v }}</dd>
+              </sc-for>
+            </dl>
+            <div style="font-size:13px;color:var(--color-neutral-700)">{{ byLine }}</div>
+          </sc-if>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:16px 20px;border-top:2px solid var(--color-divider)">
+          <x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ backStep }}" disabled="{{ isFirstStep }}" hint-size="90px,40px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="back" size="16" hint-size="16px,16px"></x-import>Back</span></x-import>
+          <sc-if value="{{ notLastStep }}" hint-placeholder-val="{{ true }}">
+            <x-import component-from-global-scope="MaterialUI.Button" variant="contained" on-click="{{ nextStep }}" hint-size="120px,40px"><span style="display:flex;align-items:center;gap:10px">{{ nextLabel }}<x-import component-from-global-scope="CCIcon" icon="arrow" size="16" hint-size="16px,16px"></x-import></span></x-import>
+          </sc-if>
+          <sc-if value="{{ isLastStep }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="MaterialUI.Button" variant="contained" on-click="{{ saveCheckin }}" disabled="{{ saving }}" aria-busy="{{ saving }}" hint-size="160px,40px">
+              <span style="display:flex;align-items:center;gap:10px">
+                <sc-if value="{{ saving }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.CircularProgress" size="{{ 16 }}" color="inherit" hint-size="16px,16px"></x-import></sc-if>
+                {{ saveLabel }}
+              </span>
+            </x-import>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showDone }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:20px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)"><x-import component-from-global-scope="CCIcon" icon="check" size="16" hint-size="16px,16px"></x-import>Checked in · {{ todayShort }}</div>
+          <h2 id="step-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-0.02em">{{ todaySummary.moodLine }}</h2>
+          <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;border-top:2px solid var(--color-divider)">
+            <sc-for list="{{ todayRows }}" as="row" hint-placeholder-count="8">
+              <dt style="padding:10px 16px 10px 0;font-weight:800;font-size:14px;border-bottom:1px solid var(--color-divider)">{{ row.k }}</dt>
+              <dd style="margin:0;padding:10px 0;font-size:14px;border-bottom:1px solid var(--color-divider)">{{ row.v }}</dd>
+            </sc-for>
+          </dl>
+          <div><x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" on-click="{{ startCheckin }}" hint-size="140px,40px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="pencil" size="16" hint-size="16px,16px"></x-import>Edit today</span></x-import></div>
+        </div>
+      </sc-if>
+    </section>
+
+    <section aria-labelledby="hist-h" style="display:flex;flex-direction:column;gap:20px;min-width:0">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <h2 id="hist-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:24px;letter-spacing:-0.015em">Two weeks at a glance</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--color-text);border-bottom:2px solid var(--color-divider)">
+          <div style="padding:10px 0"><div style="font-size:12px;font-weight:600;color:var(--color-neutral-700)">Avg pain</div><div style="font-weight:800;font-size:26px">{{ avg.pain }}</div></div>
+          <div style="padding:10px 0 10px 12px;border-left:2px solid var(--color-divider)"><div style="font-size:12px;font-weight:600;color:var(--color-neutral-700)">Avg energy</div><div style="font-weight:800;font-size:26px">{{ avg.energy }}</div></div>
+          <div style="padding:10px 0 10px 12px;border-left:2px solid var(--color-divider)"><div style="font-size:12px;font-weight:600;color:var(--color-neutral-700)">Avg sleep</div><div style="font-weight:800;font-size:26px">{{ avg.sleep }} h</div></div>
+        </div>
+        <div role="img" aria-label="{{ chartAria }}" style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:110px;border-bottom:2px solid var(--color-text)">
+          <sc-for list="{{ chart14 }}" as="d" hint-placeholder-count="14">
+            <div title="{{ d.title }}" style="display:flex;gap:1px;align-items:flex-end;justify-content:center;height:100%;background:{{ d.bg }}">
+              <div style="width:45%;height:{{ d.painH }}px;background:var(--color-accent)"></div>
+              <div style="width:45%;height:{{ d.energyH }}px;background:var(--color-text)"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px;font-size:10px;font-weight:700;color:var(--color-neutral-700)">
+          <sc-for list="{{ chart14 }}" as="d" hint-placeholder-count="14"><div style="text-align:center">{{ d.label }}</div></sc-for>
+        </div>
+        <div style="display:flex;gap:16px;font-size:12px;font-weight:600">
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:var(--color-accent)"></span>Pain</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:var(--color-text)"></span>Energy</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column">
+        <h3 style="margin:0 0 8px;font-weight:800;font-size:18px">Past entries</h3>
+        <sc-for list="{{ history }}" as="e" hint-placeholder-count="5">
+          <article style="display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-top:2px solid var(--color-divider)">
+            <div>
+              <div style="font-weight:800;font-size:14px">{{ e.dateLabel }}</div>
+              <div style="font-size:12px;color:var(--color-neutral-700)">{{ e.byLine }}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+              <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px"><span style="font-weight:800">{{ e.mood }}</span><span>Pain {{ e.pain }}</span><span>Energy {{ e.energy }}</span><span>Sleep {{ e.sleep }} h</span><span>Appetite: {{ e.appetite }}</span></div>
+              <div style="font-size:13px;color:var(--color-neutral-700)">{{ e.symptomsText }}</div>
+            </div>
+          </article>
+        </sc-for>
+        <div style="border-top:2px solid var(--color-divider);padding-top:8px"><x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ toggleHist }}" hint-size="160px,40px">{{ histLabel }}</x-import></div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-import>
+</sc-if>
+
+<!-- REMINDERS -->
+<sc-if value="{{ v.reminders }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="CCErrorBoundary" label="Reminders" hint-size="100%,600px">
+<div data-screen-label="Reminders" style="display:flex;flex-direction:column;gap:24px">
+  <header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+    <div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)">Reminders</div>
+      <h1 style="margin:6px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.04;letter-spacing:-0.025em">Medicines and appointments</h1>
+      <p style="margin:10px 0 0;color:var(--color-neutral-700);font-size:16px;max-width:56ch;text-wrap:pretty">Medications you mark as taken here are checked off automatically in your daily check-in.</p>
+    </div>
+    <x-import component-from-global-scope="MaterialUI.Button" variant="contained" on-click="{{ newReminder }}" hint-size="160px,40px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="plus" size="16" hint-size="16px,16px"></x-import>New reminder</span></x-import>
+  </header>
+  <x-import component-from-global-scope="MaterialUI.ToggleButtonGroup" value="{{ remFilter }}" exclusive="{{ true }}" on-change="{{ setRemFilter }}" size="small" aria-label="Filter reminders" hint-size="100%,40px">
+    <x-import component-from-global-scope="MaterialUI.ToggleButton" value="all" hint-size="60px,40px">All</x-import>
+    <x-import component-from-global-scope="MaterialUI.ToggleButton" value="medication" hint-size="100px,40px">Medications</x-import>
+    <x-import component-from-global-scope="MaterialUI.ToggleButton" value="appointment" hint-size="110px,40px">Appointments</x-import>
+    <x-import component-from-global-scope="MaterialUI.ToggleButton" value="other" hint-size="60px,40px">Other</x-import>
+  </x-import>
+
+  <section aria-labelledby="rt-h" style="display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--color-text);padding-bottom:8px">
+      <h2 id="rt-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:22px">Today</h2>
+      <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700)">{{ todayShort }} · {{ remTodayCount }}</span>
+    </div>
+    <sc-for list="{{ remToday }}" as="r" hint-placeholder-count="5">
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--color-divider);min-height:64px">
+        <x-import component-from-global-scope="MaterialUI.Checkbox" checked="{{ r.done }}" on-change="{{ r.toggle }}" input-props="{{ r.inputProps }}" hint-size="42px,42px"></x-import>
+        <div style="width:72px;flex:none;font-weight:800;font-size:14px">{{ r.timeLabel }}</div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+          <div style="font-weight:700;font-size:15px;text-decoration:{{ r.strike }};color:{{ r.ink }}">{{ r.title }}</div>
+          <div style="font-size:13px;color:var(--color-neutral-700)">{{ r.detail }}</div>
+        </div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 6px;background:var(--color-surface);flex:none">{{ r.typeLabel }}</span>
+        <x-import component-from-global-scope="MaterialUI.IconButton" aria-label="{{ r.editLabel }}" on-click="{{ r.edit }}" hint-size="40px,40px"><x-import component-from-global-scope="CCIcon" icon="pencil" size="18" hint-size="18px,18px"></x-import></x-import>
+        <x-import component-from-global-scope="MaterialUI.IconButton" aria-label="{{ r.deleteLabel }}" on-click="{{ r.remove }}" hint-size="40px,40px"><x-import component-from-global-scope="CCIcon" icon="trash" size="18" hint-size="18px,18px"></x-import></x-import>
+      </div>
+    </sc-for>
+    <sc-if value="{{ remTodayEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:20px 0;color:var(--color-neutral-700)">Nothing in this category today.</p></sc-if>
+  </section>
+
+  <section aria-labelledby="ru-h" style="display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--color-text);padding-bottom:8px">
+      <h2 id="ru-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:22px">Coming up</h2>
+      <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700)">Next 30 days</span>
+    </div>
+    <sc-for list="{{ remUpcoming }}" as="r" hint-placeholder-count="4">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-divider);min-height:64px">
+        <div style="width:52px;flex:none;border-left:3px solid var(--color-text);padding-left:8px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-neutral-700)">{{ r.mon }}</div>
+          <div style="font-weight:800;font-size:22px;line-height:1">{{ r.day }}</div>
+        </div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+          <div style="font-weight:700;font-size:15px">{{ r.title }}</div>
+          <div style="font-size:13px;color:var(--color-neutral-700)">{{ r.when }} · {{ r.detail }}</div>
+        </div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 6px;background:var(--color-surface);flex:none">{{ r.typeLabel }}</span>
+        <x-import component-from-global-scope="MaterialUI.IconButton" aria-label="{{ r.editLabel }}" on-click="{{ r.edit }}" hint-size="40px,40px"><x-import component-from-global-scope="CCIcon" icon="pencil" size="18" hint-size="18px,18px"></x-import></x-import>
+        <x-import component-from-global-scope="MaterialUI.IconButton" aria-label="{{ r.deleteLabel }}" on-click="{{ r.remove }}" hint-size="40px,40px"><x-import component-from-global-scope="CCIcon" icon="trash" size="18" hint-size="18px,18px"></x-import></x-import>
+      </div>
+    </sc-for>
+    <sc-if value="{{ remUpcomingEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:20px 0;color:var(--color-neutral-700)">Nothing scheduled in the next 30 days.</p></sc-if>
+  </section>
+</div>
+</x-import>
+</sc-if>
+
+<!-- GUIDES -->
+<sc-if value="{{ v.guides }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="CCErrorBoundary" label="Guides" hint-size="100%,600px">
+<div data-screen-label="Guides" style="display:flex;flex-direction:column;gap:24px">
+  <sc-if value="{{ noArticle }}" hint-placeholder-val="{{ true }}">
+    <header>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)">Guides</div>
+      <h1 style="margin:6px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.04;letter-spacing:-0.025em">Information you can use</h1>
+      <p style="margin:10px 0 0;color:var(--color-neutral-700);font-size:16px;max-width:58ch;text-wrap:pretty">Plain-language guides reviewed against national cancer organizations’ patient information. Use them to prepare questions, not to replace your care team’s advice.</p>
+    </header>
+    {{ guideTabsEl }}
+    <div style="display:flex;flex-direction:column">
+      <sc-for list="{{ guideList }}" as="g" hint-placeholder-count="5">
+        <x-import component-from-global-scope="MaterialUI.ButtonBase" on-click="{{ g.open }}" aria-label="{{ g.aria }}" hint-size="100%,96px">
+          <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;text-align:left;width:100%;padding:18px 0;border-bottom:2px solid var(--color-divider)">
+            <div style="min-width:0;display:flex;flex-direction:column;gap:6px">
+              <div style="font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-0.01em">{{ g.title }}</div>
+              <div style="font-size:14px;color:var(--color-neutral-700);line-height:1.5;max-width:70ch;text-wrap:pretty">{{ g.summary }}</div>
+              <div style="font-size:12px;font-weight:700;color:var(--color-neutral-700)">{{ g.minutes }} min read{{ g.savedMark }}</div>
+            </div>
+            <x-import component-from-global-scope="CCIcon" icon="arrow" size="20" hint-size="20px,20px"></x-import>
+          </div>
+        </x-import>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ isStage4Tab }}" hint-placeholder-val="{{ true }}">
+      <section aria-labelledby="res-h" style="display:flex;flex-direction:column;gap:16px;margin-top:12px">
+        <div style="border-top:2px solid var(--color-text);padding-top:16px">
+          <h2 id="res-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:28px;letter-spacing:-0.02em">Resource directory</h2>
+          <p style="margin:6px 0 0;color:var(--color-neutral-700);font-size:15px;max-width:60ch">National and Colorado organizations that help people with advanced cancer and their families. Most services are free.</p>
+        </div>
+        <div role="group" aria-label="Filter resources" style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ resChips }}" as="c" hint-placeholder-count="7">
+            <x-import component-from-global-scope="MaterialUI.Chip" label="{{ c.label }}" on-click="{{ c.toggle }}" variant="{{ c.variant }}" color="{{ c.color }}" aria-pressed="{{ c.pressed }}" hint-size="90px,32px"></x-import>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2px;background:var(--color-divider);border:2px solid var(--color-divider)">
+          <sc-for list="{{ resList }}" as="r" hint-placeholder-count="6">
+            <div style="background:var(--color-bg);padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-700)">{{ r.cat }}</div>
+              <div style="font-weight:800;font-size:17px;line-height:1.2">{{ r.name }}</div>
+              <div style="font-size:14px;color:var(--color-neutral-700);line-height:1.5;text-wrap:pretty">{{ r.desc }}</div>
+              <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 8px;padding-top:6px">
+                <sc-if value="{{ r.hasPhone }}" hint-placeholder-val="{{ true }}">
+                  <x-import component-from-global-scope="MaterialUI.Button" size="small" variant="text" color="secondary" href="{{ r.tel }}" aria-label="{{ r.callLabel }}" hint-size="140px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="phone" size="14" hint-size="14px,14px"></x-import>{{ r.phone }}</span></x-import>
+                </sc-if>
+                <x-import component-from-global-scope="MaterialUI.Button" size="small" variant="text" color="secondary" href="{{ r.href }}" target="_blank" rel="noopener noreferrer" hint-size="140px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="link" size="14" hint-size="14px,14px"></x-import>{{ r.web }}</span></x-import>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+  </sc-if>
+
+  <sc-if value="{{ hasArticle }}" hint-placeholder-val="{{ false }}">
+    <article aria-labelledby="art-h" style="display:flex;flex-direction:column;gap:20px;max-width:720px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ closeArticle }}" hint-size="130px,40px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="back" size="16" hint-size="16px,16px"></x-import>All guides</span></x-import>
+        <x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" on-click="{{ article.toggleSave }}" aria-pressed="{{ article.pressed }}" hint-size="120px,40px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="bookmark" size="16" hint-size="16px,16px"></x-import>{{ article.saveLabel }}</span></x-import>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700)">{{ article.catLabel }} · {{ article.minutes }} min read</div>
+        <h1 id="art-h" style="margin:8px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(30px,4.5vw,44px);line-height:1.06;letter-spacing:-0.025em;text-wrap:balance">{{ article.title }}</h1>
+        <p style="margin:14px 0 0;font-size:19px;line-height:1.5;text-wrap:pretty">{{ article.summary }}</p>
+      </div>
+      <sc-for list="{{ article.sections }}" as="sec" hint-placeholder-count="3">
+        <section style="display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--color-divider);padding-top:18px">
+          <h2 style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:22px;letter-spacing:-0.015em">{{ sec.h }}</h2>
+          <sc-for list="{{ sec.paras }}" as="para" hint-placeholder-count="2"><p style="margin:0;font-size:16px;line-height:1.65;text-wrap:pretty">{{ para }}</p></sc-for>
+          <sc-if value="{{ sec.hasList }}" hint-placeholder-val="{{ false }}">
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+              <sc-for list="{{ sec.list }}" as="li" hint-placeholder-count="4"><li style="display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--color-divider);font-size:15px;line-height:1.5"><span style="width:8px;height:8px;background:var(--color-accent);flex:none;margin-top:7px"></span><span>{{ li }}</span></li></sc-for>
+            </ul>
+          </sc-if>
+        </section>
+      </sc-for>
+      <section aria-labelledby="ask-h" style="background:var(--color-accent-100);padding:20px;display:flex;flex-direction:column;gap:10px">
+        <h2 id="ask-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:20px">Questions to ask your care team</h2>
+        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5">
+          <sc-for list="{{ article.ask }}" as="q" hint-placeholder-count="3"><li>{{ q }}</li></sc-for>
+        </ol>
+        <div><x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ article.copyQuestions }}" hint-size="160px,36px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="copy" size="16" hint-size="16px,16px"></x-import>Copy questions</span></x-import></div>
+      </section>
+      <p style="margin:0;font-size:13px;color:var(--color-neutral-700)">General information for education, not medical advice. Your care team knows your situation best.</p>
+    </article>
+  </sc-if>
+</div>
+</x-import>
+</sc-if>
+
+<!-- RECIPES -->
+<sc-if value="{{ v.recipes }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="CCErrorBoundary" label="Recipes" hint-size="100%,600px">
+<div data-screen-label="Recipes" style="display:flex;flex-direction:column;gap:24px">
+  <header>
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)">Recipes</div>
+    <h1 style="margin:6px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.04;letter-spacing:-0.025em">Food for hard days</h1>
+    <p style="margin:10px 0 0;color:var(--color-neutral-700);font-size:16px;max-width:58ch;text-wrap:pretty">Companion picks are chosen for common treatment side effects. More recipes load live from TheMealDB. Filter by what you’re dealing with today. Nutrition guides are under Guides.</p>
+  </header>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+    <x-import component-from-global-scope="MaterialUI.ToggleButtonGroup" value="{{ recipeSource }}" exclusive="{{ true }}" on-change="{{ setRecipeSource }}" size="small" aria-label="Recipe source" hint-size="360px,40px">
+      <x-import component-from-global-scope="MaterialUI.ToggleButton" value="all" hint-size="60px,40px">All</x-import>
+      <x-import component-from-global-scope="MaterialUI.ToggleButton" value="curated" hint-size="140px,40px">Companion picks</x-import>
+      <x-import component-from-global-scope="MaterialUI.ToggleButton" value="mealdb" hint-size="110px,40px">TheMealDB</x-import>
+    </x-import>
+    <x-import component-from-global-scope="MaterialUI.ToggleButton" value="favorites" selected="{{ favOnly }}" on-change="{{ toggleFavOnly }}" size="small" aria-label="{{ favOnlyAria }}" hint-size="150px,40px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="heart" fill="{{ favOnlyFill }}" size="16" hint-size="16px,16px"></x-import>Favorites · {{ favCount }}</span></x-import>
+    </div>
+    <div style="max-width:420px"><x-import component-from-global-scope="MaterialUI.TextField" label="Search recipes" value="{{ recipeQuery }}" on-change="{{ onRecipeQuery }}" full-width="{{ true }}" size="small" type="search" dc-props="{{ searchProps }}" hint-size="100%,40px"></x-import></div>
+    <div role="group" aria-label="Filter by side effect" style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{ recipeChips }}" as="c" hint-placeholder-count="8">
+        <x-import component-from-global-scope="MaterialUI.Chip" label="{{ c.label }}" on-click="{{ c.toggle }}" variant="{{ c.variant }}" color="{{ c.color }}" aria-pressed="{{ c.pressed }}" hint-size="90px,32px"></x-import>
+      </sc-for>
+    </div>
+    <div aria-live="polite" style="font-size:13px;font-weight:600;color:var(--color-neutral-700)">{{ recipeCountText }}</div>
+    <sc-if value="{{ mdbBusy }}" hint-placeholder-val="{{ false }}">
+      <div aria-busy="true" style="display:flex;flex-direction:column;gap:6px;max-width:420px"><div style="font-size:13px;font-weight:600">{{ mdbBusyText }}</div><x-import component-from-global-scope="MaterialUI.LinearProgress" aria-label="{{ mdbBusyText }}" hint-size="100%,4px"></x-import></div>
+    </sc-if>
+    <sc-if value="{{ mdbError }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="MaterialUI.Alert" severity="error" variant="outlined" role="alert" hint-size="100%,64px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><span><strong>Couldn’t load recipes from TheMealDB.</strong> Companion picks are still available.</span><x-import component-from-global-scope="MaterialUI.Button" size="small" variant="outlined" color="error" on-click="{{ retryMealdb }}" hint-size="80px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="retry" size="14" hint-size="14px,14px"></x-import>Retry</span></x-import></div>
+      </x-import>
+    </sc-if>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px">
+    <sc-for list="{{ recipeList }}" as="r" hint-placeholder-count="6">
+      <x-import component-from-global-scope="MaterialUI.Card" sx="{{ sxCardRel }}" hint-size="100%,320px">
+        <div style="position:relative;aspect-ratio:4/3;width:100%" class="grayscale"><image-slot id="{{ r.slotId }}" shape="rect" data-src="{{ r.photo }}" credit="{{ r.credit }}" credit-href="{{ r.creditHref }}" alt="{{ r.title }}" placeholder="Drop a photo"></image-slot></div>
+        <div style="position:absolute;top:8px;right:8px;z-index:2">
+          <x-import component-from-global-scope="MaterialUI.IconButton" on-click="{{ r.toggleFav }}" aria-label="{{ r.favAria }}" aria-pressed="{{ r.favPressed }}" sx="{{ r.favSx }}" hint-size="40px,40px"><x-import component-from-global-scope="CCIcon" icon="heart" fill="{{ r.favFill }}" size="20" hint-size="20px,20px"></x-import></x-import>
+        </div>
+        <x-import component-from-global-scope="MaterialUI.CardActionArea" on-click="{{ r.open }}" aria-label="{{ r.aria }}" hint-size="100%,120px">
+          <div style="padding:16px;display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:{{ r.sourceInk }}">{{ r.sourceLabel }}</div>
+            <div style="font-weight:800;font-size:17px;line-height:1.25">{{ r.title }}</div>
+            <div style="font-size:13px;color:var(--color-neutral-700);font-weight:600">{{ r.meta }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ r.tags }}" as="t" hint-placeholder-count="2"><span style="font-size:11px;font-weight:700;padding:3px 6px;background:var(--color-bg)">{{ t }}</span></sc-for>
+            </div>
+          </div>
+        </x-import>
+      </x-import>
+    </sc-for>
+    <sc-if value="{{ mdbSkeletons }}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{ skel6 }}" as="k" hint-placeholder-count="6">
+        <div aria-hidden="true" style="display:flex;flex-direction:column;gap:12px;background:var(--color-surface);padding-bottom:16px">
+          <x-import component-from-global-scope="MaterialUI.Skeleton" variant="rectangular" sx="{{ sxSkelImg }}" hint-size="100%,190px"></x-import>
+          <div style="padding:0 16px;display:flex;flex-direction:column;gap:6px"><x-import component-from-global-scope="MaterialUI.Skeleton" variant="text" width="80%" hint-size="80%,20px"></x-import><x-import component-from-global-scope="MaterialUI.Skeleton" variant="text" width="50%" hint-size="50%,16px"></x-import></div>
+        </div>
+      </sc-for>
+    </sc-if>
+  </div>
+  <sc-if value="{{ recipeEmpty }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:28px 0;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+      <div style="font-weight:800;font-size:18px">{{ recipeEmptyText }}</div>
+      <x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" on-click="{{ clearRecipeFilters }}" hint-size="140px,40px">Clear filters</x-import>
+    </div>
+  </sc-if>
+</div>
+</x-import>
+</sc-if>
+
+<!-- STORIES -->
+<sc-if value="{{ v.stories }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="CCErrorBoundary" label="Stories" hint-size="100%,600px">
+<div data-screen-label="Stories" style="display:flex;flex-direction:column;gap:24px">
+  <header>
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)">Survivor stories</div>
+    <h1 style="margin:6px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.04;letter-spacing:-0.025em">In their words</h1>
+    <p style="margin:10px 0 0;color:var(--color-neutral-700);font-size:16px;max-width:58ch;text-wrap:pretty">People living with cancer, many with stage IV, and the people caring for them share what has helped.</p>
+  </header>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="max-width:420px"><x-import component-from-global-scope="MaterialUI.TextField" label="Search stories" value="{{ storyQuery }}" on-change="{{ onStoryQuery }}" full-width="{{ true }}" size="small" type="search" dc-props="{{ searchProps }}" hint-size="100%,40px"></x-import></div>
+    <div role="group" aria-label="Filter stories" style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{ storyChips }}" as="c" hint-placeholder-count="10">
+        <x-import component-from-global-scope="MaterialUI.Chip" label="{{ c.label }}" on-click="{{ c.toggle }}" variant="{{ c.variant }}" color="{{ c.color }}" aria-pressed="{{ c.pressed }}" hint-size="90px,32px"></x-import>
+      </sc-for>
+    </div>
+    <div aria-live="polite" style="font-size:13px;font-weight:600;color:var(--color-neutral-700)">{{ storyCountText }}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2px;background:var(--color-divider);border:2px solid var(--color-divider)">
+    <sc-for list="{{ storyList }}" as="s" hint-placeholder-count="9">
+      <article style="background:var(--color-bg);padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0">
+        <sc-if value="{{ s.notReal }}" hint-placeholder-val="{{ true }}"><div style="color:var(--color-accent)"><x-import component-from-global-scope="CCIcon" icon="quote" size="22" hint-size="22px,22px"></x-import></div></sc-if>
+        <sc-if value="{{ s.real }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700)">Public figure</div></sc-if>
+        <h2 style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:19px;line-height:1.25;letter-spacing:-0.01em;text-wrap:pretty">{{ s.quote }}</h2>
+        <p style="margin:0;font-size:14px;line-height:1.55;color:var(--color-neutral-700);text-wrap:pretty">{{ s.excerpt }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ s.tags }}" as="t" hint-placeholder-count="2"><span style="font-size:11px;font-weight:700;padding:3px 6px;background:var(--color-surface)">{{ t }}</span></sc-for>
+        </div>
+        <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:2px solid var(--color-divider);padding-top:12px">
+          <div style="min-width:0"><div style="font-weight:800;font-size:15px">{{ s.name }}</div><div style="font-size:12px;color:var(--color-neutral-700)">{{ s.meta }}</div></div>
+          <x-import component-from-global-scope="MaterialUI.Button" size="small" variant="text" on-click="{{ s.open }}" aria-label="{{ s.aria }}" hint-size="90px,32px">Read</x-import>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+  <sc-if value="{{ storyEmpty }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><div style="font-weight:800;font-size:18px">No stories match.</div><x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" on-click="{{ clearStoryFilters }}" hint-size="140px,40px">Clear filters</x-import></div>
+  </sc-if>
+  <sc-if value="{{ storyHasMore }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:16px">
+      <x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" on-click="{{ loadMoreStories }}" disabled="{{ storyLoading }}" hint-size="160px,40px"><span style="display:flex;align-items:center;gap:10px"><sc-if value="{{ storyLoading }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.CircularProgress" size="{{ 16 }}" color="inherit" hint-size="16px,16px"></x-import></sc-if>{{ loadMoreLabel }}</span></x-import>
+    </div>
+  </sc-if>
+  <p style="margin:0;font-size:12px;color:var(--color-neutral-700)">Stories in this prototype are illustrative samples written for testing.</p>
+</div>
+</x-import>
+</sc-if>
+
+<!-- GROUPS -->
+<sc-if value="{{ v.groups }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="CCErrorBoundary" label="Support groups" hint-size="100%,600px">
+<div data-screen-label="Support groups" style="display:flex;flex-direction:column;gap:24px">
+  <header>
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)">Support groups · Colorado</div>
+    <h1 style="margin:6px 0 0;font-family:var(--font-heading);font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.04;letter-spacing:-0.025em">Find people who get it</h1>
+    <p style="margin:10px 0 0;color:var(--color-neutral-700);font-size:16px;max-width:58ch;text-wrap:pretty">Search in-person, hybrid, and online groups across Colorado. Online groups are open to anyone in the state.</p>
+  </header>
+  <form role="search" onSubmit="{{ searchGroups }}" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;border:2px solid var(--color-text);padding:16px">
+    <div style="flex:1 1 240px;min-width:0"><x-import component-from-global-scope="MaterialUI.TextField" label="ZIP code or city" value="{{ grpQuery }}" on-change="{{ onGrpQuery }}" error="{{ hasGrpFieldErr }}" helper-text="{{ grpHelper }}" full-width="{{ true }}" dc-props="{{ pinProps }}" hint-size="100%,56px"></x-import></div>
+    <div style="flex:0 0 150px"><x-import component-from-global-scope="MaterialUI.TextField" label="Distance" value="{{ grpRadius }}" on-change="{{ onGrpRadius }}" full-width="{{ true }}" dc-props="{{ radiusSelectProps }}" hint-size="100%,56px"></x-import></div>
+    <x-import component-from-global-scope="MaterialUI.Button" type="submit" variant="contained" disabled="{{ grpLoading }}" sx="{{ sxTall }}" hint-size="120px,56px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="search" size="16" hint-size="16px,16px"></x-import>Search</span></x-import>
+  </form>
+  <div style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center">
+    <x-import component-from-global-scope="MaterialUI.ToggleButtonGroup" value="{{ grpFormat }}" exclusive="{{ true }}" on-change="{{ setGrpFormat }}" size="small" aria-label="Meeting format" hint-size="260px,40px">
+      <x-import component-from-global-scope="MaterialUI.ToggleButton" value="any" hint-size="60px,40px">Any</x-import>
+      <x-import component-from-global-scope="MaterialUI.ToggleButton" value="inperson" hint-size="90px,40px">In person</x-import>
+      <x-import component-from-global-scope="MaterialUI.ToggleButton" value="virtual" hint-size="70px,40px">Online</x-import>
+    </x-import>
+    <div role="group" aria-label="Group focus" style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{ focusChips }}" as="c" hint-placeholder-count="8">
+        <x-import component-from-global-scope="MaterialUI.Chip" label="{{ c.label }}" on-click="{{ c.toggle }}" variant="{{ c.variant }}" color="{{ c.color }}" aria-pressed="{{ c.pressed }}" size="small" hint-size="80px,24px"></x-import>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-if value="{{ grpIdle }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:12px;padding:8px 0">
+      <div style="font-weight:800;font-size:18px">Try a nearby city</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ quickPicks }}" as="q" hint-placeholder-count="5">
+          <x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" size="small" on-click="{{ q.pick }}" hint-size="110px,34px">{{ q.label }}</x-import>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ grpLoading }}" hint-placeholder-val="{{ false }}">
+    <div aria-busy="true" aria-live="polite" style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:14px;font-weight:600">Searching groups near {{ grpQuery }}…</div>
+      <x-import component-from-global-scope="MaterialUI.LinearProgress" aria-label="Searching" hint-size="100%,4px"></x-import>
+      <x-import component-from-global-scope="MaterialUI.Skeleton" variant="rectangular" height="{{ 120 }}" hint-size="100%,120px"></x-import>
+      <x-import component-from-global-scope="MaterialUI.Skeleton" variant="rectangular" height="{{ 120 }}" hint-size="100%,120px"></x-import>
+      <x-import component-from-global-scope="MaterialUI.Skeleton" variant="rectangular" height="{{ 120 }}" hint-size="100%,120px"></x-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ grpError }}" hint-placeholder-val="{{ false }}">
+    <x-import component-from-global-scope="MaterialUI.Alert" severity="error" variant="outlined" role="alert" hint-size="100%,72px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><span><strong>{{ grpErr }}</strong> Check your connection and try again.</span><x-import component-from-global-scope="MaterialUI.Button" size="small" variant="outlined" color="error" on-click="{{ retryGroups }}" hint-size="80px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="retry" size="14" hint-size="14px,14px"></x-import>Retry</span></x-import></div>
+    </x-import>
+  </sc-if>
+
+  <sc-if value="{{ grpDone }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column">
+      <div aria-live="polite" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--color-text);padding-bottom:8px">
+        <h2 style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:22px">{{ grpCountText }}</h2>
+        <span style="font-size:13px;font-weight:600;color:var(--color-neutral-700)">Sorted by distance</span>
+      </div>
+      <sc-for list="{{ grpResults }}" as="g" hint-placeholder-count="4">
+        <article style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 28px;padding:20px 0;border-bottom:2px solid var(--color-divider)">
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 6px;background:var(--color-text);color:var(--color-bg)">{{ g.distLabel }}</span>
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 6px;background:var(--color-surface)">{{ g.format }}</span>
+            </div>
+            <h3 style="margin:0;font-weight:800;font-size:19px;line-height:1.2">{{ g.name }}</h3>
+            <p style="margin:0;font-size:14px;line-height:1.55;color:var(--color-neutral-700);text-wrap:pretty">{{ g.desc }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ g.focus }}" as="f" hint-placeholder-count="2"><span style="font-size:11px;font-weight:700;padding:3px 6px;border:1px solid var(--color-divider)">{{ f }}</span></sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;min-width:0">
+            <div style="display:flex;gap:8px;align-items:flex-start"><x-import component-from-global-scope="CCIcon" icon="clock" size="16" hint-size="16px,16px"></x-import><span>{{ g.schedule }}</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><x-import component-from-global-scope="CCIcon" icon="pin" size="16" hint-size="16px,16px"></x-import><span>{{ g.where }}</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><x-import component-from-global-scope="CCIcon" icon="users" size="16" hint-size="16px,16px"></x-import><span>{{ g.contact }}</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+              <x-import component-from-global-scope="MaterialUI.Button" variant="contained" size="small" on-click="{{ g.join }}" disabled="{{ g.joined }}" hint-size="110px,32px">{{ g.joinLabel }}</x-import>
+              <x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" size="small" on-click="{{ g.toggleSave }}" aria-pressed="{{ g.pressed }}" hint-size="90px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="bookmark" size="14" hint-size="14px,14px"></x-import>{{ g.saveLabel }}</span></x-import>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+      <sc-if value="{{ grpEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:24px 0;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <div style="font-weight:800;font-size:18px">No groups match those filters nearby.</div>
+          <div style="font-size:14px;color:var(--color-neutral-700)">Try a wider distance, or include online groups.</div>
+          <x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" on-click="{{ widenGroups }}" hint-size="160px,40px">Search statewide</x-import>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+  <p style="margin:0;font-size:12px;color:var(--color-neutral-700)">Listings are sample data for this prototype. Always confirm the time and place with the host before attending.</p>
+</div>
+</x-import>
+</sc-if>
+
+</main>
+
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:1100">{{ bottomNavEl }}</div>
+</sc-if>
+</div>
+</div>
+
+<x-import component-from-global-scope="MaterialUI.Drawer" open="{{ drawer }}" on-close="{{ closeDrawer }}" anchor="left" hint-size="0px,0px">
+  <nav aria-label="Main" style="width:280px;display:flex;flex-direction:column;min-height:100%;background:var(--color-bg)">
+    <div style="padding:20px;display:flex;align-items:flex-start;gap:12px;border-bottom:2px solid var(--color-divider)">
+      <div style="width:14px;height:14px;background:var(--color-accent);margin-top:4px;flex:none"></div>
+      <div><div style="font-family:var(--font-heading);font-weight:800;font-size:21px;line-height:1.02;letter-spacing:-0.02em">Cancer<br>Companion</div><div style="font-size:12px;color:var(--color-neutral-700);margin-top:8px">{{ roleLine }}</div></div>
+    </div>
+    <div style="padding:8px 0">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="7">
+        <x-import component-from-global-scope="MaterialUI.ListItemButton" selected="{{ n.active }}" on-click="{{ n.go }}" aria-current="{{ n.current }}" hint-size="100%,48px">
+          <div style="display:flex;align-items:center;gap:14px;width:100%;padding:4px">
+            <x-import component-from-global-scope="CCIcon" icon="{{ n.icon }}" size="20" hint-size="20px,20px"></x-import>
+            <span style="font-weight:700;font-size:15px;flex:1">{{ n.label }}</span>
+            <sc-if value="{{ n.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;height:22px;padding:0 6px;background:var(--color-accent);color:var(--color-on-accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ n.badge }}</span></sc-if>
+          </div>
+        </x-import>
+      </sc-for>
+    </div>
+    <div style="margin-top:auto;border-top:2px solid var(--color-divider);padding:8px 0">
+    <x-import component-from-global-scope="MaterialUI.ListItemButton" on-click="{{ openSettings }}" aria-haspopup="dialog" hint-size="100%,48px">
+      <div style="display:flex;align-items:center;gap:14px;width:100%;padding:4px">
+        <x-import component-from-global-scope="MaterialUI.Avatar" variant="square" src="{{ avatarSrc }}" alt="" sx="{{ sxAvatarSm }}" hint-size="28px,28px">{{ initials }}</x-import>
+        <span style="font-weight:700;font-size:15px;flex:1">Settings</span>
+        <x-import component-from-global-scope="CCIcon" icon="settings" size="18" hint-size="18px,18px"></x-import>
+      </div>
+    </x-import>
+  </div>
+  <div style="padding:20px;border-top:2px solid var(--color-divider);font-size:13px;line-height:1.45">
+      <div style="font-weight:800;margin-bottom:4px;color:var(--color-accent-700)">Urgent symptoms?</div>
+      <div>A fever of 100.4°F or higher, trouble breathing, or new confusion: call your oncology team now. For emergencies, call 911.</div>
+    </div>
+  </nav>
+</x-import>
+
+<x-import component-from-global-scope="MaterialUI.Dialog" open="{{ remDialog }}" on-close="{{ closeRem }}" full-width="{{ true }}" max-width="sm" full-screen="{{ narrow }}" aria-labelledby="remd-title" hint-size="0px,0px">
+  <x-import component-from-global-scope="MaterialUI.DialogTitle" id="remd-title" hint-size="100%,56px">{{ remDialogTitle }}</x-import>
+  <x-import component-from-global-scope="MaterialUI.DialogContent" dividers="{{ true }}" hint-size="100%,300px">
+    <div style="display:flex;flex-direction:column;gap:18px;padding-top:4px">
+      <x-import component-from-global-scope="MaterialUI.ToggleButtonGroup" value="{{ remForm.type }}" exclusive="{{ true }}" on-change="{{ setRemType }}" full-width="{{ true }}" aria-label="Reminder type" hint-size="100%,44px">
+        <x-import component-from-global-scope="MaterialUI.ToggleButton" value="medication" hint-size="33%,44px">Medication</x-import>
+        <x-import component-from-global-scope="MaterialUI.ToggleButton" value="appointment" hint-size="33%,44px">Appointment</x-import>
+        <x-import component-from-global-scope="MaterialUI.ToggleButton" value="other" hint-size="33%,44px">Other</x-import>
+      </x-import>
+      <x-import component-from-global-scope="MaterialUI.TextField" label="{{ remLabels.title }}" value="{{ remForm.title }}" on-change="{{ remOn.title }}" error="{{ remErr.hasTitle }}" helper-text="{{ remErr.title }}" required="{{ true }}" full-width="{{ true }}" auto-focus="{{ true }}" hint-size="100%,56px"></x-import>
+      <x-import component-from-global-scope="MaterialUI.TextField" label="{{ remLabels.detail }}" value="{{ remForm.detail }}" on-change="{{ remOn.detail }}" helper-text="{{ remLabels.detailHelp }}" full-width="{{ true }}" hint-size="100%,56px"></x-import>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px">
+        <x-import component-from-global-scope="MaterialUI.TextField" label="{{ remLabels.date }}" type="date" value="{{ remForm.date }}" on-change="{{ remOn.date }}" error="{{ remErr.hasDate }}" helper-text="{{ remErr.date }}" required="{{ true }}" full-width="{{ true }}" dc-props="{{ shrinkProps }}" hint-size="100%,56px"></x-import>
+        <x-import component-from-global-scope="MaterialUI.TextField" label="Time" type="time" value="{{ remForm.time }}" on-change="{{ remOn.time }}" error="{{ remErr.hasTime }}" helper-text="{{ remErr.time }}" required="{{ true }}" full-width="{{ true }}" dc-props="{{ shrinkProps }}" hint-size="100%,56px"></x-import>
+        <x-import component-from-global-scope="MaterialUI.TextField" label="Repeats" value="{{ remForm.repeat }}" on-change="{{ remOn.repeat }}" full-width="{{ true }}" dc-props="{{ repeatSelectProps }}" hint-size="100%,56px"></x-import>
+      </div>
+    </div>
+  </x-import>
+  <x-import component-from-global-scope="MaterialUI.DialogActions" hint-size="100%,56px">
+    <div style="display:flex;justify-content:flex-end;gap:8px;width:100%;padding:4px 8px">
+      <x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ closeRem }}" hint-size="90px,40px">Cancel</x-import>
+      <x-import component-from-global-scope="MaterialUI.Button" variant="contained" on-click="{{ saveRem }}" hint-size="140px,40px">Save reminder</x-import>
+    </div>
+  </x-import>
+</x-import>
+
+<x-import component-from-global-scope="MaterialUI.Dialog" open="{{ recipeOpen }}" on-close="{{ closeRecipe }}" full-width="{{ true }}" max-width="md" full-screen="{{ narrow }}" aria-labelledby="rcp-title" scroll="paper" hint-size="0px,0px">
+  <x-import component-from-global-scope="MaterialUI.DialogTitle" id="rcp-title" hint-size="100%,56px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><span style="flex:1">{{ recipe.title }}</span><x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" size="small" on-click="{{ recipe.toggleFav }}" aria-pressed="{{ recipe.favPressed }}" hint-size="120px,36px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="heart" fill="{{ recipe.favFill }}" size="16" hint-size="16px,16px"></x-import>{{ recipe.favLabel }}</span></x-import><x-import component-from-global-scope="MaterialUI.IconButton" aria-label="Close recipe" on-click="{{ closeRecipe }}" hint-size="40px,40px"><x-import component-from-global-scope="CCIcon" icon="x" size="20" hint-size="20px,20px"></x-import></x-import></div>
+  </x-import>
+  <x-import component-from-global-scope="MaterialUI.DialogContent" dividers="{{ true }}" hint-size="100%,400px">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:start">
+        <div style="position:relative;aspect-ratio:4/3;width:100%"><image-slot id="{{ recipe.slotId }}" shape="rect" data-src="{{ recipe.photo }}" credit="{{ recipe.credit }}" credit-href="{{ recipe.creditHref }}" alt="{{ recipe.title }}" placeholder="Drop a photo"></image-slot></div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ recipe.tags }}" as="t" hint-placeholder-count="2"><span style="font-size:11px;font-weight:700;padding:3px 6px;background:var(--color-surface)">{{ t }}</span></sc-for></div>
+          <sc-if value="{{ recipe.isCurated }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:16px;line-height:1.55;text-wrap:pretty">{{ recipe.why }}</p></sc-if>
+          <sc-if value="{{ recipe.isMealdb }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="MaterialUI.Alert" severity="info" variant="outlined" hint-size="100%,80px">From TheMealDB, a general recipe collection. Tags are suggested from the ingredients and this recipe hasn’t been reviewed for treatment side effects, so check with your dietitian if you’re unsure. Cook meat, fish, and eggs thoroughly when your counts are low.</x-import>
+          </sc-if>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--color-text);border-bottom:2px solid var(--color-divider)">
+            <sc-for list="{{ recipe.stats }}" as="x" hint-placeholder-count="4"><div style="padding:10px 8px 10px 0"><div style="font-size:11px;font-weight:600;color:var(--color-neutral-700)">{{ x.k }}</div><div style="font-weight:800;font-size:18px">{{ x.v }}</div></div></sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;align-items:start">
+        <section>
+          <h3 style="margin:0 0 8px;font-weight:800;font-size:18px">Ingredients</h3>
+          <ul style="margin:0;padding:0;list-style:none">
+            <sc-for list="{{ recipe.ingredients }}" as="i" hint-placeholder-count="6"><li style="padding:8px 0;border-bottom:1px solid var(--color-divider);font-size:15px">{{ i }}</li></sc-for>
+          </ul>
+        </section>
+        <section>
+          <h3 style="margin:0 0 8px;font-weight:800;font-size:18px">Steps</h3>
+          <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+            <sc-for list="{{ recipe.steps }}" as="st" hint-placeholder-count="4"><li style="display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--color-divider);font-size:15px;line-height:1.5"><span style="font-weight:800;color:var(--color-accent-700)">{{ st.n }}</span><span>{{ st.t }}</span></li></sc-for>
+          </ol>
+        </section>
+      </div>
+      <sc-if value="{{ recipe.isMealdb }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" size="small" href="{{ recipe.creditHref }}" target="_blank" rel="noopener noreferrer" hint-size="170px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="link" size="14" hint-size="14px,14px"></x-import>View on TheMealDB</span></x-import>
+          <sc-if value="{{ recipe.hasSource }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" size="small" href="{{ recipe.sourceUrl }}" target="_blank" rel="noopener noreferrer" hint-size="150px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="link" size="14" hint-size="14px,14px"></x-import>Original recipe</span></x-import></sc-if>
+          <sc-if value="{{ recipe.hasVideo }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" size="small" href="{{ recipe.youtube }}" target="_blank" rel="noopener noreferrer" hint-size="130px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="video" size="14" hint-size="14px,14px"></x-import>Watch video</span></x-import></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ recipe.isCurated }}" hint-placeholder-val="{{ true }}">
+      <section>
+        <h3 style="margin:0 0 8px;font-weight:800;font-size:18px">Nutrition per serving (approximate)</h3>
+        <x-import component-from-global-scope="MaterialUI.Table" size="small" aria-label="Nutrition per serving" hint-size="100%,200px">
+          <x-import component-from-global-scope="MaterialUI.TableBody" hint-size="100%,200px">
+            <sc-for list="{{ recipe.nutrition }}" as="n" hint-placeholder-count="5">
+              <x-import component-from-global-scope="MaterialUI.TableRow" hint-size="100%,40px">
+                <x-import component-from-global-scope="MaterialUI.TableCell" component="th" scope="row" hint-size="50%,40px">{{ n.k }}</x-import>
+                <x-import component-from-global-scope="MaterialUI.TableCell" align="right" hint-size="50%,40px">{{ n.v }}</x-import>
+              </x-import>
+            </sc-for>
+          </x-import>
+        </x-import>
+      </section>
+      <div style="background:var(--color-surface);padding:14px 16px;font-size:14px"><strong>Tip:</strong> {{ recipe.tip }}</div>
+      </sc-if>
+    </div>
+  </x-import>
+</x-import>
+
+<x-import component-from-global-scope="MaterialUI.Dialog" open="{{ storyOpen }}" on-close="{{ closeStory }}" full-width="{{ true }}" max-width="sm" full-screen="{{ narrow }}" aria-labelledby="sty-title" hint-size="0px,0px">
+  <x-import component-from-global-scope="MaterialUI.DialogContent" hint-size="100%,400px">
+    <div style="display:flex;flex-direction:column;gap:16px;padding:8px 0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div style="color:var(--color-accent)"><x-import component-from-global-scope="CCIcon" icon="quote" size="28" hint-size="28px,28px"></x-import></div>
+        <x-import component-from-global-scope="MaterialUI.IconButton" aria-label="Close story" on-click="{{ closeStory }}" hint-size="40px,40px"><x-import component-from-global-scope="CCIcon" icon="x" size="20" hint-size="20px,20px"></x-import></x-import>
+      </div>
+      <h2 id="sty-title" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-0.02em;text-wrap:pretty">{{ story.quote }}</h2>
+      <p style="margin:0;font-size:17px;line-height:1.65;text-wrap:pretty">{{ story.story }}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ story.tags }}" as="t" hint-placeholder-count="2"><span style="font-size:11px;font-weight:700;padding:3px 6px;background:var(--color-surface)">{{ t }}</span></sc-for></div>
+      <div style="border-top:2px solid var(--color-divider);padding-top:12px"><div style="font-weight:800;font-size:16px">{{ story.name }}</div><div style="font-size:13px;color:var(--color-neutral-700)">{{ story.meta }}</div></div>
+      <sc-if value="{{ story.real }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:10px;background:var(--color-surface);padding:14px 16px">
+          <div style="font-size:13px;line-height:1.5;color:var(--color-neutral-700)">Summary written by Cancer Companion from public reporting. It is not in {{ story.firstName }}’s own words.</div>
+          <div><x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="secondary" size="small" href="{{ story.sourceUrl }}" target="_blank" rel="noopener noreferrer" hint-size="170px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="link" size="14" hint-size="14px,14px"></x-import>Read more on {{ story.source }}</span></x-import></div>
+        </div>
+      </sc-if>
+    </div>
+  </x-import>
+</x-import>
+
+<x-import component-from-global-scope="MaterialUI.Drawer" open="{{ settingsOpen }}" on-close="{{ closeSettings }}" anchor="right" hint-size="0px,0px">
+  <div role="dialog" aria-modal="true" aria-labelledby="set-title" style="width:min(100vw,440px);min-height:100%;display:flex;flex-direction:column;background:var(--color-bg);color:var(--color-text)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 16px 24px;border-bottom:2px solid var(--color-divider)">
+      <div>
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)">Account</div>
+        <h2 id="set-title" style="margin:4px 0 0;font-family:var(--font-heading);font-weight:800;font-size:26px;letter-spacing:-0.02em">Settings</h2>
+      </div>
+      <x-import component-from-global-scope="MaterialUI.IconButton" aria-label="Close settings" on-click="{{ closeSettings }}" hint-size="40px,40px"><x-import component-from-global-scope="CCIcon" icon="x" size="20" hint-size="20px,20px"></x-import></x-import>
+    </div>
+    <section aria-labelledby="prof-h" style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--color-text)">
+      <h3 id="prof-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:20px;letter-spacing:-0.015em">Profile</h3>
+      <div style="display:flex;gap:16px;align-items:center">
+        <x-import component-from-global-scope="MaterialUI.Avatar" variant="square" src="{{ avatarSrc }}" alt="{{ avatarAlt }}" sx="{{ sxAvatarLg }}" hint-size="80px,80px">{{ initials }}</x-import>
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+          <div style="font-weight:800;font-size:17px;line-height:1.2">{{ profileName }}</div>
+          <div style="font-size:13px;color:var(--color-neutral-700);overflow-wrap:anywhere">{{ profileEmail }}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
+            <x-import component-from-global-scope="MaterialUI.Button" size="small" variant="outlined" color="secondary" on-click="{{ pickAvatar }}" disabled="{{ avatarBusy }}" hint-size="120px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="upload" size="14" hint-size="14px,14px"></x-import>{{ avatarBtnLabel }}</span></x-import>
+            <sc-if value="{{ hasAvatar }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.Button" size="small" variant="text" color="secondary" on-click="{{ removeAvatar }}" hint-size="80px,32px">Remove</x-import></sc-if>
+          </div>
+          <input type="file" accept="image/*" ref="{{ fileRef }}" onChange="{{ onAvatarFile }}" tabIndex="-1" aria-hidden="true" style="display:none">
+        </div>
+      </div>
+      <sc-if value="{{ avatarBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.LinearProgress" aria-label="Processing photo" hint-size="100%,4px"></x-import></sc-if>
+      <div style="font-size:12px;color:var(--color-neutral-700)">JPG, PNG, or HEIC up to 8 MB. Cropped to a square.</div>
+      <form onSubmit="{{ saveProfile }}" noValidate="{{ true }}" style="display:flex;flex-direction:column;gap:14px">
+        <x-import component-from-global-scope="MaterialUI.TextField" label="Name" value="{{ profileForm.name }}" on-change="{{ onProfileName }}" error="{{ profileErr.hasName }}" helper-text="{{ profileErr.name }}" required="{{ true }}" full-width="{{ true }}" auto-complete="name" hint-size="100%,56px"></x-import>
+        <x-import component-from-global-scope="MaterialUI.TextField" label="Email address" type="email" value="{{ profileForm.email }}" on-change="{{ onProfileEmail }}" error="{{ profileErr.hasEmail }}" helper-text="{{ profileErr.emailHelp }}" required="{{ true }}" full-width="{{ true }}" auto-complete="email" hint-size="100%,56px"></x-import>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <x-import component-from-global-scope="MaterialUI.Button" type="submit" variant="contained" disabled="{{ profileSaveDisabled }}" aria-busy="{{ profileSaving }}" hint-size="140px,40px"><span style="display:flex;align-items:center;gap:10px"><sc-if value="{{ profileSaving }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.CircularProgress" size="{{ 16 }}" color="inherit" hint-size="16px,16px"></x-import></sc-if>{{ profileSaveLabel }}</span></x-import>
+          <sc-if value="{{ profileDirty }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ cancelProfile }}" hint-size="90px,40px">Cancel</x-import></sc-if>
+        </div>
+      </form>
+    </section>
+    <section aria-labelledby="cg-h" style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--color-text)">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h3 id="cg-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:20px;letter-spacing:-0.015em">Caregiver</h3>
+        <div style="font-size:13px;color:var(--color-neutral-700);text-wrap:pretty">The person who helps you day to day. Their name appears when you switch to “I’m a caregiver” and on check-ins they log.</div>
+      </div>
+      <sc-if value="{{ cgShowCard }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:16px;align-items:center">
+          <x-import component-from-global-scope="MaterialUI.Avatar" variant="square" src="{{ cgAvatarSrc }}" alt="{{ cgAvatarAlt }}" sx="{{ sxCgAvatar }}" hint-size="64px,64px">{{ cgInitials }}</x-import>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+            <div style="font-weight:800;font-size:17px;line-height:1.2">{{ cgName }}</div>
+            <div style="font-size:13px;color:var(--color-neutral-700);overflow-wrap:anywhere">{{ cgEmail }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px">
+              <x-import component-from-global-scope="MaterialUI.Button" size="small" variant="outlined" color="secondary" on-click="{{ pickCgAvatar }}" disabled="{{ cgAvatarBusy }}" hint-size="120px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="upload" size="14" hint-size="14px,14px"></x-import>{{ cgAvatarBtnLabel }}</span></x-import>
+              <sc-if value="{{ cgHasAvatar }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.Button" size="small" variant="text" color="secondary" on-click="{{ removeCgAvatar }}" hint-size="80px,32px">Remove photo</x-import></sc-if>
+            </div>
+          </div>
+        </div>
+        <sc-if value="{{ cgAvatarBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.LinearProgress" aria-label="Processing caregiver photo" hint-size="100%,4px"></x-import></sc-if>
+      </sc-if>
+      <sc-if value="{{ cgEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="background:var(--color-surface);padding:14px 16px;font-size:14px">No caregiver added. Add one so their name shows in caregiver view.</div>
+      </sc-if>
+      <input type="file" accept="image/*" ref="{{ cgFileRef }}" onChange="{{ onCgAvatarFile }}" tabIndex="-1" aria-hidden="true" style="display:none">
+      <sc-if value="{{ cgShowForm }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ saveCaregiver }}" noValidate="{{ true }}" aria-label="Caregiver details" style="display:flex;flex-direction:column;gap:14px">
+          <x-import component-from-global-scope="MaterialUI.TextField" label="Caregiver name" value="{{ cgForm.name }}" on-change="{{ onCgName }}" error="{{ cgErr.hasName }}" helper-text="{{ cgErr.name }}" required="{{ true }}" full-width="{{ true }}" hint-size="100%,56px"></x-import>
+          <x-import component-from-global-scope="MaterialUI.TextField" label="Caregiver email" type="email" value="{{ cgForm.email }}" on-change="{{ onCgEmail }}" error="{{ cgErr.hasEmail }}" helper-text="{{ cgErr.emailHelp }}" required="{{ true }}" full-width="{{ true }}" hint-size="100%,56px"></x-import>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <x-import component-from-global-scope="MaterialUI.Button" type="submit" variant="contained" disabled="{{ cgSaveDisabled }}" aria-busy="{{ cgSaving }}" hint-size="150px,40px"><span style="display:flex;align-items:center;gap:10px"><sc-if value="{{ cgSaving }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.CircularProgress" size="{{ 16 }}" color="inherit" hint-size="16px,16px"></x-import></sc-if>{{ cgSaveLabel }}</span></x-import>
+            <sc-if value="{{ cgCanCancel }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ cancelCaregiver }}" hint-size="90px,40px">Cancel</x-import></sc-if>
+          </div>
+        </form>
+      </sc-if>
+      <sc-if value="{{ cgShowCard }}" hint-placeholder-val="{{ true }}">
+        <div><x-import component-from-global-scope="MaterialUI.Button" variant="text" color="error" size="small" on-click="{{ removeCaregiver }}" hint-size="150px,32px">Remove caregiver</x-import></div>
+      </sc-if>
+      <sc-if value="{{ cgEmpty }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ cgFormClosed }}" hint-placeholder-val="{{ false }}"><div><x-import component-from-global-scope="MaterialUI.Button" variant="outlined" on-click="{{ startAddCaregiver }}" hint-size="150px,40px">Add caregiver</x-import></div></sc-if>
+      </sc-if>
+    </section>
+    <section aria-labelledby="pw-h" style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px;border-bottom:2px solid var(--color-text)">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h3 id="pw-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:20px;letter-spacing:-0.015em">Password</h3>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-neutral-700)"><x-import component-from-global-scope="CCIcon" icon="lock" size="14" hint-size="14px,14px"></x-import>{{ pwStatus }}</div>
+      </div>
+      <sc-if value="{{ pwFormClosed }}" hint-placeholder-val="{{ true }}">
+        <div><x-import component-from-global-scope="MaterialUI.Button" variant="outlined" on-click="{{ openPwForm }}" hint-size="160px,40px">{{ pwOpenLabel }}</x-import></div>
+      </sc-if>
+      <sc-if value="{{ pwFormOpen }}" hint-placeholder-val="{{ false }}">
+        <form onSubmit="{{ savePassword }}" noValidate="{{ true }}" aria-label="Set password" style="display:flex;flex-direction:column;gap:14px">
+          <sc-if value="{{ pwNeedsCurrent }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="MaterialUI.TextField" label="Current password" type="{{ pwType }}" value="{{ pwForm.current }}" on-change="{{ onPwCurrent }}" error="{{ pwErr.hasCurrent }}" helper-text="{{ pwErr.current }}" required="{{ true }}" full-width="{{ true }}" auto-complete="current-password" hint-size="100%,56px"></x-import>
+          </sc-if>
+          <x-import component-from-global-scope="MaterialUI.TextField" label="New password" type="{{ pwType }}" value="{{ pwForm.next }}" on-change="{{ onPwNext }}" error="{{ pwErr.hasNext }}" helper-text="{{ pwErr.nextHelp }}" required="{{ true }}" full-width="{{ true }}" auto-complete="new-password" hint-size="100%,56px"></x-import>
+          <x-import component-from-global-scope="MaterialUI.TextField" label="Confirm new password" type="{{ pwType }}" value="{{ pwForm.confirm }}" on-change="{{ onPwConfirm }}" error="{{ pwErr.hasConfirm }}" helper-text="{{ pwErr.confirm }}" required="{{ true }}" full-width="{{ true }}" auto-complete="new-password" hint-size="100%,56px"></x-import>
+          <div><x-import component-from-global-scope="MaterialUI.Button" size="small" variant="text" color="secondary" on-click="{{ togglePwShow }}" aria-pressed="{{ pwShow }}" hint-size="140px,32px"><span style="display:flex;align-items:center;gap:6px"><x-import component-from-global-scope="CCIcon" icon="{{ pwShowIcon }}" size="14" hint-size="14px,14px"></x-import>{{ pwShowLabel }}</span></x-import></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <x-import component-from-global-scope="MaterialUI.Button" type="submit" variant="contained" disabled="{{ pwSaving }}" aria-busy="{{ pwSaving }}" hint-size="150px,40px"><span style="display:flex;align-items:center;gap:10px"><sc-if value="{{ pwSaving }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.CircularProgress" size="{{ 16 }}" color="inherit" hint-size="16px,16px"></x-import></sc-if>{{ pwSaveLabel }}</span></x-import>
+            <x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ cancelPw }}" hint-size="90px,40px">Cancel</x-import>
+          </div>
+        </form>
+      </sc-if>
+    </section>
+    <section aria-labelledby="mode-l" style="padding:20px 24px;display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--color-divider)">
+      <h3 style="margin:0 0 4px;font-family:var(--font-heading);font-weight:800;font-size:20px;letter-spacing:-0.015em">Appearance</h3>
+      <div id="mode-l" style="font-weight:800;font-size:16px">Mode</div>
+      <x-import component-from-global-scope="MaterialUI.ToggleButtonGroup" value="{{ appearanceMode }}" exclusive="{{ true }}" on-change="{{ setAppearance }}" full-width="{{ true }}" aria-labelledby="mode-l" hint-size="100%,44px">
+        <x-import component-from-global-scope="MaterialUI.ToggleButton" value="light" hint-size="33%,44px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="sun" size="16" hint-size="16px,16px"></x-import>Light</span></x-import>
+        <x-import component-from-global-scope="MaterialUI.ToggleButton" value="dark" hint-size="33%,44px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="moon" size="16" hint-size="16px,16px"></x-import>Dark</span></x-import>
+        <x-import component-from-global-scope="MaterialUI.ToggleButton" value="system" hint-size="33%,44px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="monitor" size="16" hint-size="16px,16px"></x-import>Device</span></x-import>
+      </x-import>
+      <div style="font-size:13px;color:var(--color-neutral-700)">{{ modeHelp }}</div>
+    </section>
+    <section aria-labelledby="ct-l" style="padding:20px 24px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+        <div id="ct-l" style="font-weight:800;font-size:16px">Color theme</div>
+        <div aria-live="polite" style="font-size:13px;font-weight:600;color:var(--color-neutral-700)">{{ currentThemeText }}</div>
+      </div>
+      <div role="group" aria-labelledby="ct-l" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <sc-for list="{{ themeOptions }}" as="t" hint-placeholder-count="10">
+          <x-import component-from-global-scope="MaterialUI.ButtonBase" on-click="{{ t.pick }}" aria-pressed="{{ t.pressed }}" aria-label="{{ t.aria }}" sx="{{ t.sx }}" hint-size="100%,112px">
+            <div style="width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;padding:8px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;height:56px">
+                <div style="background:{{ t.light.bg }};display:flex;flex-direction:column;justify-content:space-between;padding:6px;border:1px solid {{ t.light.divider }}">
+                  <span style="font-weight:800;font-size:15px;line-height:1;color:{{ t.light.text }}">Aa</span>
+                  <span style="display:flex;gap:3px"><span style="width:18px;height:6px;background:{{ t.light.accent }}"></span><span style="width:10px;height:6px;background:{{ t.light.text }}"></span></span>
+                </div>
+                <div style="background:{{ t.dark.bg }};display:flex;flex-direction:column;justify-content:space-between;padding:6px;border:1px solid {{ t.dark.divider }}">
+                  <span style="font-weight:800;font-size:15px;line-height:1;color:{{ t.dark.text }}">Aa</span>
+                  <span style="display:flex;gap:3px"><span style="width:18px;height:6px;background:{{ t.dark.accent }}"></span><span style="width:10px;height:6px;background:{{ t.dark.text }}"></span></span>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+                <div style="min-width:0"><div style="font-weight:800;font-size:14px">{{ t.name }}</div><div style="font-size:12px;color:var(--color-neutral-700)">{{ t.desc }}</div></div>
+                <sc-if value="{{ t.selected }}" hint-placeholder-val="{{ false }}"><span style="width:20px;height:20px;flex:none;background:var(--color-accent);color:var(--color-on-accent);display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="CCIcon" icon="check" size="14" stroke="3" hint-size="14px,14px"></x-import></span></sc-if>
+              </div>
+            </div>
+          </x-import>
+        </sc-for>
+      </div>
+    </section>
+    <div style="padding:16px 24px;border-top:2px solid var(--color-divider);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <span style="font-size:13px;color:var(--color-neutral-700)">Saved on this device.</span>
+      <x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ resetAppearance }}" hint-size="140px,40px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="retry" size="16" hint-size="16px,16px"></x-import>Reset to default</span></x-import>
+    </div>
+    <section aria-labelledby="del-h" style="margin-top:auto;padding:20px 24px 28px;display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--color-text)">
+      <h3 id="del-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:20px;letter-spacing:-0.015em">Delete account</h3>
+      <div style="font-size:13px;color:var(--color-neutral-700);text-wrap:pretty">Permanently removes your profile, caregiver, check-ins, reminders, and saved recipes. This can’t be undone.</div>
+      <div><x-import component-from-global-scope="MaterialUI.Button" variant="outlined" color="error" on-click="{{ openDelete }}" hint-size="170px,40px"><span style="display:flex;align-items:center;gap:8px"><x-import component-from-global-scope="CCIcon" icon="trash" size="16" hint-size="16px,16px"></x-import>Delete account</span></x-import></div>
+    </section>
+  </div>
+</x-import>
+
+<x-import component-from-global-scope="MaterialUI.Dialog" open="{{ delOpen }}" on-close="{{ closeDelete }}" full-width="{{ true }}" max-width="xs" aria-labelledby="del-title" aria-describedby="del-desc" hint-size="0px,0px">
+  <x-import component-from-global-scope="MaterialUI.DialogTitle" id="del-title" hint-size="100%,56px"><span style="display:flex;align-items:center;gap:10px"><span style="color:var(--color-accent)"><x-import component-from-global-scope="CCIcon" icon="alert" size="22" hint-size="22px,22px"></x-import></span>Delete your account?</span></x-import>
+  <x-import component-from-global-scope="MaterialUI.DialogContent" dividers="{{ true }}" hint-size="100%,220px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div id="del-desc" style="font-size:15px;line-height:1.5;text-wrap:pretty">This permanently deletes everything for {{ profileName }}:</div>
+      <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6">
+        <li>Your profile and photo</li>
+        <li>{{ delCgLine }}</li>
+        <li>All check-ins and journal history</li>
+        <li>Reminders and saved recipes</li>
+      </ul>
+      <div style="font-size:14px;line-height:1.5;text-wrap:pretty">If you want a copy for your care team, copy your journal summary first.</div>
+      <sc-if value="{{ pwNeedsCurrent }}" hint-placeholder-val="{{ false }}">
+        <x-import component-from-global-scope="MaterialUI.TextField" label="Your password" type="password" value="{{ delPw }}" on-change="{{ onDelPw }}" error="{{ delErr.hasPw }}" helper-text="{{ delErr.pw }}" full-width="{{ true }}" auto-complete="current-password" hint-size="100%,56px"></x-import>
+      </sc-if>
+      <x-import component-from-global-scope="MaterialUI.TextField" label="Type DELETE to confirm" value="{{ delText }}" on-change="{{ onDelText }}" error="{{ delErr.hasText }}" helper-text="{{ delErr.text }}" full-width="{{ true }}" auto-complete="off" hint-size="100%,56px"></x-import>
+    </div>
+  </x-import>
+  <x-import component-from-global-scope="MaterialUI.DialogActions" hint-size="100%,56px">
+    <div style="display:flex;justify-content:flex-end;gap:8px;width:100%;padding:4px 8px;flex-wrap:wrap">
+      <x-import component-from-global-scope="MaterialUI.Button" variant="text" color="secondary" on-click="{{ closeDelete }}" disabled="{{ delBusy }}" hint-size="120px,40px">Keep account</x-import>
+      <x-import component-from-global-scope="MaterialUI.Button" variant="contained" color="error" on-click="{{ confirmDelete }}" disabled="{{ delDisabled }}" aria-busy="{{ delBusy }}" hint-size="170px,40px"><span style="display:flex;align-items:center;gap:10px"><sc-if value="{{ delBusy }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MaterialUI.CircularProgress" size="{{ 16 }}" color="inherit" hint-size="16px,16px"></x-import></sc-if>{{ delBtnLabel }}</span></x-import>
+    </div>
+  </x-import>
+</x-import>
+
+<sc-if value="{{ accountDeleted }}" hint-placeholder-val="{{ false }}">
+  <div role="alertdialog" aria-labelledby="gone-h" style="position:fixed;inset:0;z-index:2000;background:var(--color-bg);color:var(--color-text);display:flex;align-items:center;padding:24px">
+    <div style="max-width:440px;display:flex;flex-direction:column;gap:16px;border-top:2px solid var(--color-text);padding-top:20px">
+      <h2 id="gone-h" style="margin:0;font-family:var(--font-heading);font-weight:800;font-size:32px;letter-spacing:-0.02em;line-height:1.1">Your account has been deleted.</h2>
+      <div style="font-size:15px;line-height:1.5;color:var(--color-neutral-700);text-wrap:pretty">Your information has been removed from this device. We’re thinking of you and the people who care for you.</div>
+      <div><x-import component-from-global-scope="MaterialUI.Button" variant="contained" on-click="{{ startOver }}" hint-size="140px,40px">Start over</x-import></div>
+    </div>
+  </div>
+</sc-if>
+
+{{ toastEl }}
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startView&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;today&quot;,&quot;journal&quot;,&quot;reminders&quot;,&quot;guides&quot;,&quot;recipes&quot;,&quot;stories&quot;,&quot;groups&quot;],&quot;default&quot;:&quot;today&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;simulateErrors&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Testing&quot;}}">
+class Component extends DCLogic {
+  state = {
+    ready: false, wide: window.innerWidth >= 900, view: null, drawer: false, role: 'patient',
+    today: '', entries: [], reminders: [], checkin: false, step: 0, draft: null, stepError: '', saving: false, histAll: false, saveFailOnce: true,
+    remFilter: 'all', remDialog: false, remForm: { type: 'medication', title: '', detail: '', date: '', time: '09:00', repeat: 'daily' }, remErrors: {}, remEditId: null,
+    guideTab: 'stage4', articleId: null, resCat: 'All', savedGuides: [],
+    recipeTag: 'All', recipeQuery: '', recipeId: null, recipeSource: 'all', favOnly: false, ...(() => { let f = null; try { f = JSON.parse(localStorage.getItem('cc-v1-favorites')); } catch (e) {} return { favs: (f && f.ids) || [], favMeals: (f && f.meals) || {} }; })(), mdb: [], mdbStatus: 'idle', mdbSearching: false, mdbFailOnce: true,
+    storyFilter: 'All', storyQuery: '', storyCount: 9, storyLoading: false, storyId: null,
+    grpQuery: '', grpRadius: '50', grpFormat: 'any', grpFocus: 'All', grpStatus: 'idle', grpErr: '', grpFieldErr: '', grpCenter: null, grpFailOnce: true, savedGroups: [], joined: [],
+    toast: null,
+    ...(() => { let a = {}; try { a = JSON.parse(localStorage.getItem('cc-v1-appearance')) || {}; } catch (e) {} return { themeId: a.themeId || 'modernist', appearance: a.appearance || 'light' }; })(),
+    ...(() => { let p = null; try { p = JSON.parse(localStorage.getItem('cc-v1-profile')); } catch (e) {} p = p && p.name ? p : { name: 'Stephanie Gregory', email: 'stephanie.gregory@example.com', avatar: null }; return { profile: p, profileForm: { name: p.name, email: p.email } }; })(),
+    profileErr: {}, profileSaving: false, avatarBusy: false,
+    ...(() => { let c; try { c = JSON.parse(localStorage.getItem('cc-v1-caregiver')); } catch (e) {} c = c && c.removed ? null : c && c.name ? c : { name: 'Marco Gregory', email: 'marco.gregory@example.com', avatar: null }; return { caregiver: c, cgForm: { name: c ? c.name : '', email: c ? c.email : '' } }; })(),
+    cgErr: {}, cgSaving: false, cgAvatarBusy: false, cgAdding: false,
+    ...(() => { let sec = null; try { sec = JSON.parse(localStorage.getItem('cc-v1-security')); } catch (e) {} return { security: sec && sec.hash ? sec : null }; })(),
+    pwOpen: false, pwForm: { current: '', next: '', confirm: '' }, pwErr: {}, pwShow: false, pwSaving: false,
+    delOpen: false, delText: '', delPw: '', delErr: {}, delBusy: false, accountDeleted: false,
+    sysDark: !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches), settingsOpen: false
+  };
+  fileRef = React.createRef();
+  cgFileRef = React.createRef();
+  saveProfileLS = () => { try { localStorage.setItem('cc-v1-profile', JSON.stringify(this.state.profile)); } catch (e) { this.toast('Couldn’t save on this device. Storage may be full.', 'error'); } };
+  onCgAvatarFile = (e) => { this.avatarTarget = 'caregiver'; this.handleAvatar(e); };
+  onAvatarFile = (e) => { this.avatarTarget = 'profile'; this.handleAvatar(e); };
+  handleAvatar = (e) => {
+    const tgt = this.avatarTarget, busyKey = tgt === 'caregiver' ? 'cgAvatarBusy' : 'avatarBusy';
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)) return this.toast('That file isn’t an image. Choose a JPG or PNG.', 'error');
+    if (f.size > 8 * 1024 * 1024) return this.toast('That photo is over 8 MB. Choose a smaller one.', 'error');
+    this.setState({ [busyKey]: true });
+    const fail = () => { this.setState({ [busyKey]: false }); this.toast('Couldn’t read that photo. Try a different file.', 'error'); };
+    const rd = new FileReader();
+    rd.onerror = fail;
+    rd.onload = () => {
+      const img = new Image();
+      img.onerror = fail;
+      img.onload = () => {
+        const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+        const m = Math.min(img.width, img.height);
+        c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+        const url = c.toDataURL('image/jpeg', 0.85);
+        setTimeout(() => {
+          if (tgt === 'caregiver') { this.setState(s => ({ cgAvatarBusy: false, caregiver: { ...s.caregiver, avatar: url } }), this.saveCgLS); this.toast(this.state.caregiver.name.split(' ')[0] + '’s photo updated.'); }
+          else { this.setState(s => ({ avatarBusy: false, profile: { ...s.profile, avatar: url } }), this.saveProfileLS); this.toast('Profile photo updated.'); }
+        }, 400);
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  };
+  saveCgLS = () => { try { localStorage.setItem('cc-v1-caregiver', JSON.stringify(this.state.caregiver || { removed: true })); } catch (e) { this.toast('Couldn’t save on this device. Storage may be full.', 'error'); } };
+  saveCaregiver = (e) => {
+    e && e.preventDefault && e.preventDefault();
+    const f = this.state.cgForm, err = {}, name = f.name.trim().replace(/\s+/g, ' '), email = f.email.trim();
+    if (!name) err.name = 'Enter your caregiver’s name.'; else if (name.length > 60) err.name = 'Keep it under 60 characters.';
+    if (!email) err.email = 'Enter an email address.'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) err.email = 'Enter a valid email, like name@example.com.';
+    else if (email.toLowerCase() === this.state.profile.email.toLowerCase()) err.email = 'Use a different email from your own account.';
+    if (Object.keys(err).length) return this.setState({ cgErr: err });
+    this.setState({ cgSaving: true });
+    setTimeout(() => {
+      const isNew = !this.state.caregiver, prev = this.state.caregiver || {};
+      this.setState(s => ({ cgSaving: false, cgAdding: false, caregiver: { avatar: null, ...s.caregiver, name, email }, cgForm: { name, email } }), this.saveCgLS);
+      this.toast(isNew ? name + ' added as your caregiver. We sent them an invite at ' + email + '.' : email !== prev.email ? 'Caregiver saved. We sent an invite to ' + email + '.' : 'Caregiver saved.');
+    }, 700);
+  };
+  removeCaregiver = () => {
+    const old = this.state.caregiver;
+    this.setState(s => ({ caregiver: null, cgForm: { name: '', email: '' }, cgErr: {}, cgAdding: false, role: s.role === 'caregiver' ? 'patient' : s.role }), this.saveCgLS);
+    this.toast(old.name + ' removed as caregiver.', 'success', 'Undo', () => this.setState({ caregiver: old, cgForm: { name: old.name, email: old.email } }, this.saveCgLS));
+  };
+  saveProfile = (e) => {
+    e && e.preventDefault && e.preventDefault();
+    const f = this.state.profileForm, err = {}, name = f.name.trim().replace(/\s+/g, ' '), email = f.email.trim();
+    if (!name) err.name = 'Enter your name.'; else if (name.length > 60) err.name = 'Keep it under 60 characters.';
+    if (!email) err.email = 'Enter an email address.'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) err.email = 'Enter a valid email, like name@example.com.';
+    if (Object.keys(err).length) return this.setState({ profileErr: err });
+    this.setState({ profileSaving: true });
+    setTimeout(() => {
+      const emailChanged = email !== this.state.profile.email;
+      this.setState(s => ({ profileSaving: false, profile: { ...s.profile, name, email }, profileForm: { name, email } }), this.saveProfileLS);
+      this.toast(emailChanged ? 'Profile saved. We sent a confirmation link to ' + email + '.' : 'Profile saved.');
+    }, 700);
+  };
+  pwHash = (str) => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return 'h' + (h >>> 0).toString(36); };
+  savePassword = (e) => {
+    e && e.preventDefault && e.preventDefault();
+    const f = this.state.pwForm, sec = this.state.security, err = {};
+    if (sec && !f.current) err.current = 'Enter your current password.';
+    else if (sec && this.pwHash(f.current) !== sec.hash) err.current = 'That doesn’t match your current password.';
+    if (f.next.length < 8) err.next = 'Use at least 8 characters.';
+    else if (!/[0-9\W_]/.test(f.next)) err.next = 'Add at least one number or symbol.';
+    else if (sec && this.pwHash(f.next) === sec.hash) err.next = 'Choose a password different from your current one.';
+    if (!err.next && f.confirm !== f.next) err.confirm = 'Passwords don’t match.';
+    if (Object.keys(err).length) return this.setState({ pwErr: err });
+    this.setState({ pwSaving: true });
+    setTimeout(() => {
+      const security = { hash: this.pwHash(f.next), updated: new Date().toISOString() };
+      try { localStorage.setItem('cc-v1-security', JSON.stringify(security)); } catch (x) {}
+      this.setState({ security, pwSaving: false, pwOpen: false, pwForm: { current: '', next: '', confirm: '' }, pwErr: {}, pwShow: false });
+      this.toast(sec ? 'Password changed.' : 'Password set. Use it with ' + this.state.profile.email + ' to sign in.');
+    }, 700);
+  };
+  confirmDelete = () => {
+    const s = this.state, err = {};
+    if (s.security && this.pwHash(s.delPw) !== s.security.hash) err.pw = s.delPw ? 'That password isn’t right.' : 'Enter your password.';
+    if (s.delText.trim().toUpperCase() !== 'DELETE') err.text = 'Type DELETE to confirm.';
+    if (Object.keys(err).length) return this.setState({ delErr: err });
+    this.setState({ delBusy: true });
+    setTimeout(() => {
+      try { ['profile', 'caregiver', 'security', 'entries', 'reminders', 'favorites', 'appearance'].forEach(k => localStorage.removeItem('cc-v1-' + k)); } catch (x) {}
+      this.setState({ delBusy: false, delOpen: false, settingsOpen: false, accountDeleted: true });
+    }, 900);
+  };
+  saveAppearance = () => { try { localStorage.setItem('cc-v1-appearance', JSON.stringify({ themeId: this.state.themeId, appearance: this.state.appearance })); } catch (e) {} };
+
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth >= 900; if (w !== this.state.wide) this.setState({ wide: w, drawer: false }); };
+    window.addEventListener('resize', this.onResize);
+    if (window.matchMedia) { this.mq = window.matchMedia('(prefers-color-scheme: dark)'); this.onMq = e => this.setState({ sysDark: e.matches }); this.mq.addEventListener && this.mq.addEventListener('change', this.onMq); }
+    const t0 = Date.now();
+    const wait = () => {
+      if (!window.CC_DATA || !window.MaterialUI || !window.CCIcon) return void (this.waitT = setTimeout(wait, 60));
+      this.waitT = setTimeout(() => this.boot(), Math.max(0, 500 - (Date.now() - t0)));
+    };
+    wait();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); this.mq && this.mq.removeEventListener && this.mq.removeEventListener('change', this.onMq); clearTimeout(this.mdbT); this.mdbAbort && this.mdbAbort.abort(); clearTimeout(this.waitT); clearTimeout(this.grpTimer); clearTimeout(this.saveT); }
+
+  boot() {
+    const D = window.CC_DATA, today = this.iso(new Date());
+    const base = new Date(); base.setHours(12, 0, 0, 0);
+    let entries, reminders;
+    try { entries = JSON.parse(localStorage.getItem('cc-v1-entries')); reminders = JSON.parse(localStorage.getItem('cc-v1-reminders')); } catch (e) {}
+    if (!Array.isArray(entries)) entries = D.entries(base);
+    if (!Array.isArray(reminders)) reminders = D.reminders(base);
+    this.setState({ ready: true, today, entries, reminders });
+    this.loadMealdb();
+  }
+  loadMealdb = (force) => {
+    if (!window.CCMealDB) return;
+    this.setState({ mdbStatus: 'loading' });
+    const fail = () => this.setState({ mdbStatus: 'error' });
+    if (this.props.simulateErrors && this.state.mdbFailOnce) { this.setState({ mdbFailOnce: false }); return void setTimeout(fail, 900); }
+    window.CCMealDB.seed({ force }).then(r => {
+      this.setState(s => { const seen = {}; const all = [...r.meals, ...s.mdb].filter(m => !seen[m.id] && (seen[m.id] = 1)); return { mdb: all, mdbStatus: 'done' }; });
+      if (force) this.toast('Loaded ' + r.meals.length + ' recipes from TheMealDB.');
+    }, fail);
+  };
+  toggleFav = (r) => {
+    const on = this.state.favs.includes(r.id);
+    this.setState(s => {
+      const favs = on ? s.favs.filter(x => x !== r.id) : [...s.favs, r.id];
+      const favMeals = { ...s.favMeals }; if (on) delete favMeals[r.id]; else if (r.source === 'mealdb') favMeals[r.id] = r;
+      try { localStorage.setItem('cc-v1-favorites', JSON.stringify({ ids: favs, meals: favMeals })); } catch (e) {}
+      return { favs, favMeals };
+    });
+    this.toast(on ? 'Removed “' + r.title + '” from favorites.' : 'Added “' + r.title + '” to favorites.', 'success', on ? 'Undo' : null, on ? () => this.toggleFav(r) : null);
+  };
+  onRecipeQuery = (e) => {
+    const q = e.target.value; this.setState({ recipeQuery: q });
+    clearTimeout(this.mdbT); this.mdbAbort && this.mdbAbort.abort();
+    if (q.trim().length < 3 || !window.CCMealDB) return this.setState({ mdbSearching: false });
+    this.mdbT = setTimeout(() => {
+      const ac = this.mdbAbort = new AbortController();
+      this.setState({ mdbSearching: true });
+      window.CCMealDB.search(q.trim(), ac.signal).then(list => {
+        if (ac.signal.aborted) return;
+        this.setState(s => { const seen = {}; s.mdb.forEach(m => seen[m.id] = 1); return { mdbSearching: false, mdb: [...s.mdb, ...list.filter(m => !seen[m.id])] }; });
+      }, err => { if (err && err.name === 'AbortError') return; this.setState({ mdbSearching: false }); this.toast('TheMealDB search didn’t respond. Showing saved results only.', 'error'); });
+    }, 450);
+  };
+  persist = () => { try { localStorage.setItem('cc-v1-entries', JSON.stringify(this.state.entries)); localStorage.setItem('cc-v1-reminders', JSON.stringify(this.state.reminders)); } catch (e) {} };
+
+  // dates
+  iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  parse(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); }
+  add(s, n) { const d = this.parse(s); d.setDate(d.getDate() + n); return this.iso(d); }
+  diff(a, b) { return Math.round((this.parse(b) - this.parse(a)) / 864e5); }
+  fmt(s, o) { return this.parse(s).toLocaleDateString('en-US', o || { weekday: 'short', month: 'short', day: 'numeric' }); }
+  fmtTime(t) { if (!t) return ''; let [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + ':' + String(m).padStart(2, '0') + ' ' + ap; }
+  occurs(r, s) { const d = this.diff(r.date, s); if (d < 0) return false; if (r.repeat === 'daily') return true; if (r.repeat === 'weekly') return d % 7 === 0; if (r.repeat === '3weeks') return d % 21 === 0; return d === 0; }
+  nextOcc(r, from, max) { for (let i = 1; i <= (max || 30); i++) { const d = this.add(from, i); if (this.occurs(r, d)) return d; } return null; }
+  relDay(s) { const d = this.diff(this.state.today, s); return d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : d < 7 ? this.fmt(s, { weekday: 'long' }) : 'In ' + d + ' days'; }
+
+  toast = (msg, sev, actionLabel, action) => this.setState({ toast: { msg, sev: sev || 'success', actionLabel, action, key: Date.now(), open: true } });
+  closeToast = (e, reason) => { if (reason === 'clickaway') return; this.setState(s => s.toast ? { toast: { ...s.toast, open: false } } : null); };
+  copy = (text, ok) => {
+    const done = () => this.toast(ok);
+    const fail = () => this.toast('Couldn’t copy to the clipboard. Your browser may have blocked it.', 'error');
+    try { navigator.clipboard ? navigator.clipboard.writeText(text).then(done, fail) : fail(); } catch (e) { fail(); }
+  };
+
+  go = (view) => {
+    this.setState({ view, drawer: false, articleId: view === 'guides' ? this.state.articleId : null });
+    window.scrollTo(0, 0);
+    setTimeout(() => { const m = document.getElementById('main'); m && m.focus({ preventScroll: true }); }, 30);
+  };
+
+  todayEntry() { return this.state.entries.find(e => e.date === this.state.today); }
+  todayMeds() {
+    const s = this.state, seen = {};
+    return s.reminders.filter(r => r.type === 'medication' && this.occurs(r, s.today)).sort((a, b) => a.time.localeCompare(b.time))
+      .filter(r => (seen[r.title] ? false : (seen[r.title] = true)));
+  }
+  blank() { return { mood: null, pain: 2, energy: 5, sleepHours: 7, sleepQuality: null, symptoms: [], appetite: null, meals: [], fluids: 6, meds: [] }; }
+
+  startCheckin = () => {
+    const ex = this.todayEntry(), t = this.state.today;
+    const doneMeds = this.state.reminders.filter(r => r.type === 'medication' && r.doneDates.includes(t)).map(r => r.title);
+    const draft = ex ? { ...ex, symptoms: [...ex.symptoms], meals: [...ex.meals], meds: [...new Set([...ex.meds, ...doneMeds])] } : { ...this.blank(), meds: [...new Set(doneMeds)] };
+    this.setState({ checkin: true, step: 0, draft, stepError: '' });
+    if ((this.state.view || 'today') !== 'journal') this.go('journal');
+  };
+  setDraft = (p) => this.setState(s => ({ draft: { ...s.draft, ...p }, stepError: '' }));
+  toggleIn = (k, v) => this.setState(s => { const a = s.draft[k]; return { draft: { ...s.draft, [k]: a.includes(v) ? a.filter(x => x !== v) : [...a, v] } }; });
+  nextStep = () => { const s = this.state; if (s.step === 0 && !s.draft.mood) return this.setState({ stepError: 'Choose one to continue.' }); this.setState({ step: Math.min(6, s.step + 1), stepError: '' }); };
+  backStep = () => this.setState(s => ({ step: Math.max(0, s.step - 1), stepError: '' }));
+  saveCheckin = () => {
+    this.setState({ saving: true });
+    this.saveT = setTimeout(() => {
+      if (this.props.simulateErrors && this.state.saveFailOnce) {
+        this.setState({ saving: false, saveFailOnce: false });
+        return this.toast('Couldn’t save your check-in. Check your connection and try again.', 'error', 'Retry', this.saveCheckin);
+      }
+      const e = { ...this.state.draft, id: 'e' + Date.now(), date: this.state.today, by: this.state.role, byName: this.state.role === 'caregiver' && this.state.caregiver ? this.state.caregiver.name.split(' ')[0] : undefined };
+      this.setState(s => ({ saving: false, checkin: false, step: 0, entries: [e, ...s.entries.filter(x => x.date !== s.today)] }), this.persist);
+      this.toast('Check-in saved. Thank you for taking the time.');
+    }, 800);
+  };
+
+  toggleDone = (r) => {
+    const t = this.state.today, was = r.doneDates.includes(t);
+    this.setState(s => ({
+      reminders: s.reminders.map(x => x.id === r.id ? { ...x, doneDates: was ? x.doneDates.filter(d => d !== t) : [...x.doneDates, t] } : x),
+      draft: s.draft && r.type === 'medication' && !was && !s.draft.meds.includes(r.title) ? { ...s.draft, meds: [...s.draft.meds, r.title] } : s.draft
+    }), this.persist);
+    if (was) return;
+    if (r.type === 'medication') {
+      const has = !!this.todayEntry();
+      this.toast(r.title + ' marked as taken.' + (has ? '' : ' It’s pre-checked in today’s check-in.'), 'success', has ? null : 'Check in', has ? null : this.startCheckin);
+    } else this.toast('“' + r.title + '” done.');
+  };
+  openRem = (type) => {
+    const t = type || 'medication';
+    this.setState({ remDialog: true, remEditId: null, remErrors: {}, remForm: { type: t, title: '', detail: '', date: this.state.today, time: t === 'appointment' ? '10:00' : '09:00', repeat: t === 'medication' ? 'daily' : 'once' } });
+  };
+  editRem = (r) => this.setState({ remDialog: true, remEditId: r.id, remErrors: {}, remForm: { type: r.type, title: r.title, detail: r.detail, date: r.date, time: r.time, repeat: r.repeat } });
+  setRemField = (k) => (e) => { const v = e && e.target ? e.target.value : e; this.setState(s => ({ remForm: { ...s.remForm, [k]: v }, remErrors: { ...s.remErrors, [k]: undefined } })); };
+  saveRem = () => {
+    const f = this.state.remForm, err = {};
+    if (!f.title.trim()) err.title = f.type === 'medication' ? 'Enter the medication name.' : 'Give this reminder a name.';
+    else if (f.title.length > 60) err.title = 'Keep it under 60 characters.';
+    if (!f.time) err.time = 'Choose a time.';
+    if (!f.date) err.date = 'Choose a date.';
+    else if (f.repeat === 'once' && f.date < this.state.today) err.date = 'Choose today or a later date.';
+    if (Object.keys(err).length) return this.setState({ remErrors: err });
+    const id = this.state.remEditId || 'r' + Date.now();
+    const rec = { ...f, id, title: f.title.trim(), detail: f.detail.trim(), doneDates: (this.state.reminders.find(x => x.id === id) || {}).doneDates || [] };
+    this.setState(s => ({ remDialog: false, reminders: s.remEditId ? s.reminders.map(x => x.id === id ? rec : x) : [...s.reminders, rec] }), this.persist);
+    const when = rec.repeat === 'once' ? this.fmt(rec.date) + ' at ' + this.fmtTime(rec.time) : { daily: 'every day', weekly: 'every week', '3weeks': 'every 3 weeks' }[rec.repeat] + ' at ' + this.fmtTime(rec.time);
+    this.toast('Reminder saved: ' + rec.title + ', ' + when + '.');
+  };
+  deleteRem = (r) => {
+    const idx = this.state.reminders.findIndex(x => x.id === r.id);
+    this.setState(s => ({ reminders: s.reminders.filter(x => x.id !== r.id) }), this.persist);
+    this.toast('Deleted “' + r.title + '”.', 'success', 'Undo', () => this.setState(s => { const a = [...s.reminders]; a.splice(idx, 0, r); return { reminders: a }; }, this.persist));
+  };
+
+  openArticle = (id) => { const g = window.CC_DATA.guides.find(x => x.id === id); this.setState({ view: 'guides', guideTab: g.cat, articleId: id, drawer: false }); window.scrollTo(0, 0); };
+
+  geocode(q) {
+    const D = window.CC_DATA;
+    const s = q.trim().toLowerCase().replace(/[,.]/g, ' ').replace(/\s+/g, ' ').replace(/ (co|colorado)$/, '').trim();
+    if (!s) return { err: 'Enter a ZIP code or city.' };
+    if (/^\d+$/.test(s)) {
+      if (s.length !== 5) return { err: 'ZIP codes have 5 digits.' };
+      if (!/^8[01]/.test(s)) return { err: 'That ZIP code is outside Colorado. This search covers Colorado groups.' };
+      const key = s.startsWith('8048') ? 'steamboat springs' : s.startsWith('8050') ? 'longmont' : s.startsWith('8053') ? 'loveland' : D.zipPrefix[s.slice(0, 3)];
+      if (!key) return { err: 'We couldn’t place that ZIP code. Try a nearby city name.' };
+      return { ...D.places[key], label: s + ' (' + D.places[key].label + ')' };
+    }
+    const keys = Object.keys(D.places);
+    const key = keys.find(k => k === s) || (s.length >= 3 ? keys.find(k => k.startsWith(s)) : null);
+    if (!key) return { err: 'We couldn’t find “' + q.trim() + '” in Colorado. Try a ZIP code like 80218 or a city like Boulder.' };
+    return D.places[key];
+  }
+  miles(a, b) { const r = x => x * Math.PI / 180, dl = r(b.lat - a.lat), dg = r(b.lng - a.lng); const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dg / 2) ** 2; return 2 * 3958.8 * Math.asin(Math.sqrt(h)); }
+  searchGroups = (e, override) => {
+    if (e && e.preventDefault) e.preventDefault();
+    const q = override != null ? override : this.state.grpQuery;
+    const g = this.geocode(q);
+    if (g.err) return this.setState({ grpQuery: q, grpFieldErr: g.err });
+    this.setState({ grpQuery: q, grpFieldErr: '', grpStatus: 'loading' });
+    clearTimeout(this.grpTimer);
+    this.grpTimer = setTimeout(() => {
+      if (this.props.simulateErrors && this.state.grpFailOnce) return this.setState({ grpStatus: 'error', grpErr: 'The group directory didn’t respond.', grpFailOnce: false });
+      this.setState({ grpStatus: 'done', grpCenter: g });
+    }, 900);
+  };
+
+  chip(label, on, toggle) { return { label, name: label, toggle, variant: on ? 'filled' : 'outlined', color: on ? 'secondary' : 'default', pressed: on ? 'true' : 'false' }; }
+
+  renderVals() {
+    const s = this.state, M = window.MaterialUI, R = React, I = window.CCIcon, D = window.CC_DATA;
+    const view = s.view || this.props.startView || 'today';
+    const ready = s.ready && !!D && !!M;
+    const v = {}; ['today', 'journal', 'reminders', 'guides', 'recipes', 'stories', 'groups'].forEach(k => { v[k] = ready && view === k; });
+    const titles = { today: 'Today', journal: 'Journal', reminders: 'Reminders', guides: 'Guides', recipes: 'Recipes', stories: 'Stories', groups: 'Support groups' };
+    const todayList = ready ? s.reminders.filter(r => this.occurs(r, s.today)).sort((a, b) => a.time.localeCompare(b.time)) : [];
+    const left = todayList.filter(r => !r.doneDates.includes(s.today)).length;
+    const navDefs = [['today', 'Today', 'home'], ['journal', 'Journal', 'journal'], ['reminders', 'Reminders', 'bell'], ['guides', 'Guides', 'guide'], ['recipes', 'Recipes', 'utensils'], ['stories', 'Stories', 'quote'], ['groups', 'Support groups', 'users']];
+    const navItems = navDefs.map(([id, label, icon]) => ({ id, label, icon, active: view === id, current: view === id ? 'page' : undefined, go: () => this.go(id), hasBadge: id === 'reminders' && left > 0, badge: left, badgeLabel: left + ' reminders left today' }));
+    const caregiver = s.role === 'caregiver';
+    const fullName = s.profile.name, first = fullName.split(' ')[0];
+    const cgFirst = s.caregiver ? s.caregiver.name.split(' ')[0] : 'your caregiver', cgFirstCap = s.caregiver ? cgFirst : 'Caregiver';
+    const base = {
+      wide: s.wide, narrow: !s.wide, loading: !ready, v, navItems, viewTitle: titles[view],
+      roleLine: caregiver ? cgFirstCap + ' · caring for ' + first : '' + fullName + ' · Denver, CO',
+      openDrawer: () => this.setState({ drawer: true }), closeDrawer: () => this.setState({ drawer: false }), drawer: s.drawer
+    };
+    const resolvedMode = s.appearance === 'system' ? (s.sysDark ? 'dark' : 'light') : s.appearance;
+    const themes = window.CC_THEMES || [];
+    const curTheme = themes.find(x => x.id === s.themeId) || themes[0] || { name: '' };
+    Object.assign(base, {
+      themeId: s.themeId, resolvedMode, settingsOpen: s.settingsOpen, appearanceMode: s.appearance,
+      openSettings: () => this.setState(st => ({ settingsOpen: true, drawer: false, profileForm: { name: st.profile.name, email: st.profile.email }, profileErr: {}, cgForm: { name: st.caregiver ? st.caregiver.name : '', email: st.caregiver ? st.caregiver.email : '' }, cgErr: {}, cgAdding: false })), closeSettings: () => this.setState({ settingsOpen: false }),
+      setAppearance: (e, val) => val && this.setState({ appearance: val }, this.saveAppearance),
+      modeHelp: s.appearance === 'system' ? 'Following your device: currently ' + resolvedMode + '.' : 'Dark mode can be easier on the eyes at night and during light sensitivity.',
+      currentThemeText: curTheme.name + ' · ' + (resolvedMode === 'dark' ? 'Dark' : 'Light'),
+      ...(() => {
+        const sec = s.security, pf = s.pwForm, pe = s.pwErr, de = s.delErr;
+        const upd = sec ? new Date(sec.updated).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+        return {
+          pwStatus: sec ? 'Password set · last changed ' + upd : 'No password yet. Set one to sign in on other devices.',
+          pwFormOpen: s.pwOpen, pwFormClosed: !s.pwOpen, pwOpenLabel: sec ? 'Change password' : 'Set password', pwNeedsCurrent: !!sec,
+          openPwForm: () => this.setState({ pwOpen: true, pwErr: {} }),
+          cancelPw: () => this.setState({ pwOpen: false, pwForm: { current: '', next: '', confirm: '' }, pwErr: {}, pwShow: false }),
+          pwForm: pf, pwType: s.pwShow ? 'text' : 'password', pwShow: s.pwShow, pwShowIcon: s.pwShow ? 'eyeOff' : 'eye', pwShowLabel: s.pwShow ? 'Hide passwords' : 'Show passwords',
+          togglePwShow: () => this.setState(st => ({ pwShow: !st.pwShow })),
+          pwErr: { hasCurrent: !!pe.current, current: pe.current, hasNext: !!pe.next, nextHelp: pe.next || 'At least 8 characters, including a number or symbol.', hasConfirm: !!pe.confirm, confirm: pe.confirm },
+          onPwCurrent: e => this.setState({ pwForm: { ...pf, current: e.target.value }, pwErr: { ...pe, current: undefined } }),
+          onPwNext: e => this.setState({ pwForm: { ...pf, next: e.target.value }, pwErr: { ...pe, next: undefined } }),
+          onPwConfirm: e => this.setState({ pwForm: { ...pf, confirm: e.target.value }, pwErr: { ...pe, confirm: undefined } }),
+          savePassword: this.savePassword, pwSaving: s.pwSaving, pwSaveLabel: s.pwSaving ? 'Saving…' : sec ? 'Change password' : 'Set password',
+          delOpen: s.delOpen, delText: s.delText, delPw: s.delPw, delBusy: s.delBusy,
+          openDelete: () => this.setState({ delOpen: true, delText: '', delPw: '', delErr: {} }),
+          closeDelete: () => !s.delBusy && this.setState({ delOpen: false }),
+          onDelText: e => this.setState({ delText: e.target.value, delErr: { ...de, text: undefined } }),
+          onDelPw: e => this.setState({ delPw: e.target.value, delErr: { ...de, pw: undefined } }),
+          delErr: { hasText: !!de.text, text: de.text || 'This step makes sure it’s intentional.', hasPw: !!de.pw, pw: de.pw },
+          delDisabled: s.delBusy || s.delText.trim().toUpperCase() !== 'DELETE',
+          delBtnLabel: s.delBusy ? 'Deleting…' : 'Delete permanently',
+          delCgLine: s.caregiver ? s.caregiver.name + ' as your caregiver' : 'Caregiver details',
+          confirmDelete: this.confirmDelete, accountDeleted: s.accountDeleted,
+          startOver: () => window.location.reload()
+        };
+      })(),
+      resetAppearance: () => { this.setState({ themeId: 'modernist', appearance: 'light' }, this.saveAppearance); this.toast('Appearance reset to Modernist, light mode.'); },
+      ...(() => {
+        const p = s.profile, pf = s.profileForm, pe = s.profileErr;
+        const initials = p.name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+        const dirty = pf.name.trim() !== p.name || pf.email.trim() !== p.email;
+        const av = { bgcolor: 'var(--color-accent)', color: 'var(--color-on-accent)', fontWeight: 800, fontFamily: 'inherit' };
+        return {
+          profileName: p.name, profileEmail: p.email, initials, avatarSrc: p.avatar || undefined, hasAvatar: !!p.avatar, avatarAlt: 'Profile photo of ' + p.name,
+          sxAvatarLg: { ...av, width: 80, height: 80, fontSize: 28 }, sxAvatarSm: { ...av, width: 28, height: 28, fontSize: 12 },
+          avatarBusy: s.avatarBusy, avatarBtnLabel: s.avatarBusy ? 'Processing…' : p.avatar ? 'Change photo' : 'Upload photo',
+          fileRef: this.fileRef, pickAvatar: () => this.fileRef.current && this.fileRef.current.click(), onAvatarFile: this.onAvatarFile,
+          removeAvatar: () => { const old = p.avatar; this.setState(st => ({ profile: { ...st.profile, avatar: null } }), this.saveProfileLS); this.toast('Photo removed.', 'success', 'Undo', () => this.setState(st => ({ profile: { ...st.profile, avatar: old } }), this.saveProfileLS)); },
+          profileForm: pf, profileErr: { hasName: !!pe.name, name: pe.name, hasEmail: !!pe.email, emailHelp: pe.email || 'Used for sign-in and appointment emails.' },
+          onProfileName: e => this.setState({ profileForm: { ...pf, name: e.target.value }, profileErr: { ...pe, name: undefined } }),
+          onProfileEmail: e => this.setState({ profileForm: { ...pf, email: e.target.value }, profileErr: { ...pe, email: undefined } }),
+          profileDirty: dirty, profileSaving: s.profileSaving, profileSaveDisabled: !dirty || s.profileSaving, profileSaveLabel: s.profileSaving ? 'Saving…' : 'Save changes',
+          ...(() => {
+            const c = s.caregiver, cf = s.cgForm, ce = s.cgErr;
+            const cdirty = c ? (cf.name.trim() !== c.name || cf.email.trim() !== c.email) : !!(cf.name.trim() || cf.email.trim());
+            const showForm = !!c || s.cgAdding;
+            return {
+              noCaregiver: !c, cgRoleLabel: c ? 'I’m ' + c.name.split(' ')[0] : 'I’m a caregiver',
+              cgShowCard: !!c, cgEmpty: !c, cgShowForm: showForm, cgFormClosed: !showForm,
+              cgName: c ? c.name : '', cgEmail: c ? c.email : '', cgAvatarSrc: c && c.avatar || undefined, cgHasAvatar: !!(c && c.avatar), cgAvatarAlt: c ? 'Photo of ' + c.name : '',
+              cgInitials: c ? c.name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase() : '',
+              sxCgAvatar: { ...av, bgcolor: 'var(--color-text)', color: 'var(--color-bg)', width: 64, height: 64, fontSize: 22 },
+              cgAvatarBusy: s.cgAvatarBusy, cgAvatarBtnLabel: s.cgAvatarBusy ? 'Processing…' : c && c.avatar ? 'Change photo' : 'Upload photo',
+              cgFileRef: this.cgFileRef, pickCgAvatar: () => this.cgFileRef.current && this.cgFileRef.current.click(), onCgAvatarFile: this.onCgAvatarFile,
+              removeCgAvatar: () => { const old = c.avatar; this.setState(st => ({ caregiver: { ...st.caregiver, avatar: null } }), this.saveCgLS); this.toast('Photo removed.', 'success', 'Undo', () => this.setState(st => ({ caregiver: st.caregiver && { ...st.caregiver, avatar: old } }), this.saveCgLS)); },
+              cgForm: cf, cgErr: { hasName: !!ce.name, name: ce.name, hasEmail: !!ce.email, emailHelp: ce.email || 'We’ll send an invite so they can help manage reminders and check-ins.' },
+              onCgName: e => this.setState({ cgForm: { ...cf, name: e.target.value }, cgErr: { ...ce, name: undefined } }),
+              onCgEmail: e => this.setState({ cgForm: { ...cf, email: e.target.value }, cgErr: { ...ce, email: undefined } }),
+              cgSaving: s.cgSaving, cgSaveDisabled: !cdirty || s.cgSaving, cgSaveLabel: s.cgSaving ? 'Saving…' : c ? 'Save caregiver' : 'Add caregiver',
+              cgCanCancel: c ? cdirty : true, saveCaregiver: this.saveCaregiver, removeCaregiver: this.removeCaregiver,
+              cancelCaregiver: () => this.setState({ cgForm: { name: c ? c.name : '', email: c ? c.email : '' }, cgErr: {}, cgAdding: false }),
+              startAddCaregiver: () => this.setState({ cgAdding: true, cgForm: { name: '', email: '' }, cgErr: {} })
+            };
+          })(),
+          saveProfile: this.saveProfile, cancelProfile: () => this.setState({ profileForm: { name: p.name, email: p.email }, profileErr: {} })
+        };
+      })(),
+      themeOptions: themes.map(t => {
+        const on = t.id === s.themeId;
+        return { ...t, selected: on, pressed: on ? 'true' : 'false', aria: t.name + ' theme, ' + t.desc + (on ? ', selected' : ''),
+          pick: () => this.setState({ themeId: t.id }, this.saveAppearance),
+          sx: { display: 'block', width: '100%', border: on ? '2px solid var(--color-text)' : '2px solid var(--color-divider)', backgroundColor: on ? 'var(--color-surface)' : 'transparent', '&:hover': { borderColor: 'var(--color-text)' } } };
+      })
+    });
+    if (!ready) return base;
+
+    // ── shared bits
+    const today = s.today;
+    const remRow = (r, occ) => {
+      const done = r.doneDates.includes(today);
+      return { ...r, done, timeLabel: this.fmtTime(r.time), strike: done && !occ ? 'line-through' : 'none', ink: done && !occ ? 'var(--color-neutral-600)' : 'var(--color-text)',
+        typeLabel: { medication: 'Med', appointment: 'Appt', other: 'Other' }[r.type], toggle: () => this.toggleDone(r), edit: () => this.editRem(r), remove: () => this.deleteRem(r),
+        inputProps: { 'aria-label': 'Mark ' + r.title + ' at ' + this.fmtTime(r.time) + ' as done' }, editLabel: 'Edit ' + r.title, deleteLabel: 'Delete ' + r.title };
+    };
+    const upcomingAll = s.reminders.map(r => ({ r, d: this.nextOcc(r, today, 30) })).filter(x => x.d && x.r.repeat !== 'daily').sort((a, b) => (a.d + a.r.time).localeCompare(b.d + b.r.time));
+    const upRow = ({ r, d }) => ({ ...remRow(r, true), mon: this.fmt(d, { month: 'short' }), day: this.parse(d).getDate(), when: this.relDay(d) + ' · ' + this.fmtTime(r.time) });
+    const sortedEntries = [...s.entries].sort((a, b) => b.date.localeCompare(a.date));
+    const te = this.todayEntry();
+    const painWord = n => n === 0 ? 'None' : n <= 3 ? 'Mild' : n <= 6 ? 'Moderate' : 'Severe';
+    const energyWord = n => n <= 2 ? 'Exhausted' : n <= 4 ? 'Low' : n <= 6 ? 'Moderate' : n <= 8 ? 'Good' : 'Full';
+    const moodLine = m => ({ Rough: 'A rough day', Low: 'Feeling low', Okay: 'Feeling okay', Good: 'Feeling good', Great: 'Feeling great' })[m] || 'Checked in';
+    const medsN = this.todayMeds().length;
+    const rowsFor = d => [
+      { k: 'Mood', v: d.mood || 'Not chosen' }, { k: 'Pain', v: d.pain + '/10 · ' + painWord(d.pain) }, { k: 'Energy', v: d.energy + '/10 · ' + energyWord(d.energy) },
+      { k: 'Sleep', v: d.sleepHours + ' hours · ' + (d.sleepQuality || 'not rated') }, { k: 'Symptoms', v: d.symptoms.length ? d.symptoms.join(', ') : 'None' },
+      { k: 'Appetite', v: d.appetite || 'Not rated' }, { k: 'Meals', v: d.meals.length ? d.meals.join(', ') : 'None logged' }, { k: 'Fluids', v: d.fluids + ' cups' },
+      { k: 'Medications', v: d.meds.length + ' of ' + Math.max(medsN, d.meds.length) + ' taken' }
+    ];
+    const byDate = {}; s.entries.forEach(e => { byDate[e.date] = e; });
+    const chart = []; for (let i = 13; i >= 0; i--) { const d = this.add(today, -i), e = byDate[d]; chart.push({ key: d, label: this.fmt(d, { weekday: 'narrow' }), painH: e ? Math.max(3, e.pain * 8) : 0, energyH: e ? Math.max(3, e.energy * 8) : 0, bg: i === 0 ? 'var(--color-surface)' : 'transparent', title: e ? this.fmt(d) + ': pain ' + e.pain + ', energy ' + e.energy : this.fmt(d) + ': no entry', e }); }
+    const avgOf = (arr, k) => arr.length ? (arr.reduce((a, x) => a + x[k], 0) / arr.length).toFixed(1).replace('.0', '') : '–';
+    const last14 = chart.filter(c => c.e).map(c => c.e), last7 = chart.slice(7).filter(c => c.e).map(c => c.e);
+    const hr = new Date().getHours(), hello = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+
+    // ── toast / tabs / bottom nav (MUI pieces that need ref-forwarded or cloned children)
+    const t = s.toast;
+    const toastEl = t ? R.createElement(M.Snackbar, { key: t.key, open: !!t.open, autoHideDuration: t.sev === 'error' ? 8000 : 5000, onClose: this.closeToast, anchorOrigin: { vertical: 'bottom', horizontal: s.wide ? 'left' : 'center' }, sx: s.wide ? { left: '280px !important' } : { bottom: '80px !important' } },
+      R.createElement(M.Alert, { onClose: this.closeToast, severity: t.sev, variant: 'filled', role: t.sev === 'error' ? 'alert' : 'status', sx: { minWidth: 280, maxWidth: 520, fontWeight: 600 },
+        action: t.actionLabel ? R.createElement(M.Button, { color: 'inherit', size: 'small', sx: { fontWeight: 800, textDecoration: 'underline' }, onClick: () => { this.closeToast(); t.action(); } }, t.actionLabel) : undefined }, t.msg)) : null;
+    const guideTabsEl = R.createElement(M.Tabs, { value: s.guideTab, onChange: (e, val) => this.setState({ guideTab: val, articleId: null }), variant: 'scrollable', scrollButtons: false, 'aria-label': 'Guide categories' },
+      [['stage4', 'Stage IV'], ['living', 'Living with cancer'], ['nutrition', 'Nutrition']].map(([val, l]) => R.createElement(M.Tab, { key: val, value: val, label: l })));
+    const bn = ['today', 'journal', 'reminders', 'guides'].includes(view) ? view : 'more';
+    const bnIcon = (ic, badge) => badge ? R.createElement(M.Badge, { badgeContent: badge, color: 'error' }, R.createElement(I, { icon: ic, size: 22 })) : R.createElement(I, { icon: ic, size: 22 });
+    const bottomNavEl = R.createElement(M.BottomNavigation, { value: bn, showLabels: true, component: 'nav', 'aria-label': 'Primary', onChange: (e, val) => val === 'more' ? this.setState({ drawer: true }) : this.go(val) },
+      [['today', 'Today', 'home'], ['journal', 'Journal', 'journal'], ['reminders', 'Reminders', 'bell'], ['guides', 'Guides', 'guide'], ['more', 'More', 'menu']].map(([val, l, ic]) =>
+        R.createElement(M.BottomNavigationAction, { key: val, value: val, label: l, icon: bnIcon(ic, val === 'reminders' ? left : 0) })));
+    const nativeSel = opts => ({ select: true, SelectProps: { native: true }, children: opts.map(([val, l]) => R.createElement('option', { key: val, value: val }, l)) });
+    const radiusSelectProps = nativeSel([['10', '10 miles'], ['25', '25 miles'], ['50', '50 miles'], ['100', '100 miles'], ['300', 'Statewide']]);
+    const repeatSelectProps = nativeSel([['once', 'One time'], ['daily', 'Every day'], ['weekly', 'Every week'], ['3weeks', 'Every 3 weeks']]);
+    const adorn = ic => ({ InputProps: { startAdornment: R.createElement(M.InputAdornment, { position: 'start' }, R.createElement(I, { icon: ic, size: 18 })) } });
+
+    // ── today
+    const story0 = D.stories[(this.parse(today).getDate() * 7) % D.stories.length];
+    const storyMeta = st => st.age + ' · ' + st.place + ' · ' + st.type + (st.stage4 ? ', stage IV' : '');
+    const todayVals = {
+      todayLabel: this.fmt(today, { weekday: 'long', month: 'long', day: 'numeric' }), todayShort: this.fmt(today),
+      greeting: hello + ', ' + (caregiver ? (s.caregiver ? cgFirst : 'there') : first) + '.',
+      greetingSub: caregiver ? 'You’re caring for ' + first + '. Her reminders, check-ins, and appointments are below.' : 'Here’s what today looks like. Take it one thing at a time.',
+      role: s.role, setRole: (e, val) => val && this.setState({ role: val }),
+      hasToday: !!te, noToday: !te, checkinPrompt: caregiver ? 'How is ' + first + ' doing today?' : 'How are you doing today?',
+      todaySummary: te ? { moodLine: moodLine(te.mood), pain: te.pain, energy: te.energy, sleep: te.sleepHours, symptomsText: te.symptoms.length ? 'Noted: ' + te.symptoms.join(', ') : 'No symptoms noted' } : {},
+      doneCount: todayList.length - left, todayCount: todayList.length, remPct: todayList.length ? Math.round((todayList.length - left) / todayList.length * 100) : 0,
+      todayRemsShort: todayList.slice(0, 5).map(r => remRow(r)),
+      upcoming3: upcomingAll.slice(0, 3).map(upRow), upcomingHead: upcomingAll.length ? upcomingAll.length + ' in the next 30 days' : 'Nothing scheduled',
+      chart7: chart.slice(7), weekHead: 'Pain ' + avgOf(last7, 'pain') + ' · Energy ' + avgOf(last7, 'energy'),
+      weekAria: 'Bar chart of the last 7 days. Average pain ' + avgOf(last7, 'pain') + ' out of 10, average energy ' + avgOf(last7, 'energy') + ' out of 10.',
+      featuredGuides: D.guides.filter(g => g.featured).map(g => ({ ...g, open: () => this.openArticle(g.id), aria: 'Read guide: ' + g.title })),
+      storyOfDay: { quote: story0.quote, name: story0.name, meta: storyMeta(story0) },
+      startCheckin: this.startCheckin, goReminders: () => this.go('reminders'), goJournal: () => this.go('journal'), goStories: () => this.go('stories'), goGroups: () => this.go('groups'),
+      goStage4: () => { this.setState({ guideTab: 'stage4', articleId: null }); this.go('guides'); },
+      newAppointment: () => this.openRem('appointment'),
+      sxOnInk: { color: 'var(--color-bg)', borderColor: 'var(--color-bg)', '&:hover': { borderColor: 'var(--color-bg)', backgroundColor: 'rgba(243,242,242,0.08)' } }
+    };
+
+    // ── journal
+    const dr = s.draft || this.blank();
+    const showForm = s.checkin || !te;
+    const stepTitles = [caregiver ? 'How is ' + first + ' feeling?' : 'How are you feeling?', 'Pain and energy', 'Sleep last night', 'Symptoms', 'Appetite and meals', 'Medications', 'Review and save'];
+    const medDefs = this.todayMeds();
+    const journalVals = {
+      journalSub: caregiver ? 'Log how ' + first + ' is doing. Entries you add are marked as logged by you, so her team knows who observed what.' : 'A daily record of how you feel. Bring it to appointments or copy a summary into a message to your care team.',
+      showForm, showDone: !showForm, st: { s0: s.step === 0, s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4, s5: s.step === 5, s6: s.step === 6 },
+      stepNum: s.step + 1, stepTitle: stepTitles[s.step], stepPct: Math.round((s.step + 1) / 7 * 100),
+      moodPrompt: caregiver ? 'Your best sense of ' + first + '’s overall mood today.' : 'Overall, how is today going? There’s no wrong answer.',
+      draft: dr, setMood: (e, val) => val && this.setDraft({ mood: val }), hasStepError: !!s.stepError, stepError: s.stepError, moodRough: dr.mood === 'Rough' || dr.mood === 'Low',
+      onPain: (e, val) => this.setDraft({ pain: val }), onEnergy: (e, val) => this.setDraft({ energy: val }), onSleep: (e, val) => this.setDraft({ sleepHours: val }), onFluids: (e, val) => this.setDraft({ fluids: val }),
+      setSleepQ: (e, val) => val && this.setDraft({ sleepQuality: val }), setAppetite: (e, val) => val && this.setDraft({ appetite: val }),
+      painWord: painWord(dr.pain), energyWord: energyWord(dr.energy), painHigh: dr.pain >= 7, painAria: val => val + ' out of 10, ' + painWord(val),
+      marks10: [0, 5, 10].map(x => ({ value: x, label: String(x) })), marks12: [0, 4, 8, 12].map(x => ({ value: x, label: x + 'h' })),
+      symptomChips: D.symptoms.map(n => this.chip(n, dr.symptoms.includes(n), () => this.toggleIn('symptoms', n))), hasFever: dr.symptoms.includes('Fever'),
+      mealChips: ['Breakfast', 'Lunch', 'Dinner', 'Snacks'].map(n => this.chip(n, dr.meals.includes(n), () => this.toggleIn('meals', n))),
+      medRows: medDefs.map(r => ({ name: r.title, detail: this.fmtTime(r.time) + ' · ' + r.detail, checked: dr.meds.includes(r.title), toggle: () => this.toggleIn('meds', r.title) })), noMeds: !medDefs.length,
+      reviewRows: rowsFor(dr), byLine: caregiver ? 'Will be saved as logged by ' + (s.caregiver ? s.caregiver.name : 'your caregiver') + ' (caregiver).' : 'Will be saved as logged by ' + first + '.',
+      isFirstStep: s.step === 0, isLastStep: s.step === 6, notLastStep: s.step < 6, nextLabel: s.step === 3 && !dr.symptoms.length ? 'Nothing today' : 'Next',
+      nextStep: this.nextStep, backStep: this.backStep, saveCheckin: this.saveCheckin, saving: s.saving, saveLabel: s.saving ? 'Saving…' : 'Save check-in',
+      todayRows: te ? rowsFor(te) : [],
+      avg: { pain: avgOf(last14, 'pain'), energy: avgOf(last14, 'energy'), sleep: avgOf(last14, 'sleepHours') }, chart14: chart,
+      chartAria: '14-day bar chart. Average pain ' + avgOf(last14, 'pain') + ', average energy ' + avgOf(last14, 'energy') + ', out of 10.',
+      history: sortedEntries.filter(e => e.date !== today || !s.checkin).slice(0, s.histAll ? 60 : 6).map(e => ({ ...e, dateLabel: e.date === today ? 'Today' : this.fmt(e.date, { weekday: 'short', month: 'short', day: 'numeric' }), byLine: e.by === 'caregiver' ? 'Logged by ' + (e.byName || (s.caregiver ? cgFirst : 'caregiver')) : '', sleep: e.sleepHours, symptomsText: e.symptoms.length ? e.symptoms.join(', ') : 'No symptoms noted' })),
+      histLabel: s.histAll ? 'Show fewer' : 'Show all ' + s.entries.length + ' entries', toggleHist: () => this.setState({ histAll: !s.histAll }),
+      shareSummary: () => {
+        const lines = sortedEntries.slice(0, 7).map(e => this.fmt(e.date) + ': mood ' + e.mood + ', pain ' + e.pain + '/10, energy ' + e.energy + '/10, sleep ' + e.sleepHours + 'h' + (e.symptoms.length ? ', ' + e.symptoms.join(', ') : ''));
+        this.copy('Symptom summary for ' + fullName + ' (last 7 entries)\nAverage pain ' + avgOf(last7, 'pain') + '/10, energy ' + avgOf(last7, 'energy') + '/10\n\n' + lines.join('\n'), 'Summary copied. Paste it into a patient portal message.');
+      }
+    };
+
+    // ── reminders
+    const fType = r => s.remFilter === 'all' || r.type === s.remFilter;
+    const rf = s.remForm, re = s.remErrors;
+    const remVals = {
+      remFilter: s.remFilter, setRemFilter: (e, val) => val && this.setState({ remFilter: val }),
+      remToday: todayList.filter(fType).map(r => remRow(r)), remTodayEmpty: !todayList.filter(fType).length, remTodayCount: left ? left + ' left' : 'all done',
+      remUpcoming: upcomingAll.filter(x => fType(x.r)).map(upRow), remUpcomingEmpty: !upcomingAll.filter(x => fType(x.r)).length,
+      newReminder: () => this.openRem(s.remFilter === 'all' ? 'medication' : s.remFilter),
+      remDialog: s.remDialog, closeRem: () => this.setState({ remDialog: false }), saveRem: this.saveRem, remForm: rf,
+      remDialogTitle: s.remEditId ? 'Edit reminder' : 'New reminder',
+      setRemType: (e, val) => val && this.setState(st => ({ remForm: { ...st.remForm, type: val, repeat: st.remEditId ? st.remForm.repeat : (val === 'medication' ? 'daily' : 'once') } })),
+      remOn: { title: this.setRemField('title'), detail: this.setRemField('detail'), date: this.setRemField('date'), time: this.setRemField('time'), repeat: this.setRemField('repeat') },
+      remErr: { hasTitle: !!re.title, title: re.title, hasDate: !!re.date, date: re.date, hasTime: !!re.time, time: re.time },
+      remLabels: rf.type === 'medication' ? { title: 'Medication name', detail: 'Dose and instructions', detailHelp: 'For example: 2 tablets with food', date: 'Start date' }
+        : rf.type === 'appointment' ? { title: 'Appointment', detail: 'Location and notes', detailHelp: 'For example: bring insurance card', date: 'Date' }
+        : { title: 'Reminder', detail: 'Notes', detailHelp: 'Optional', date: rf.repeat === 'once' ? 'Date' : 'Start date' },
+      shrinkProps: { InputLabelProps: { shrink: true } }, nativeSelectProps: { select: true, SelectProps: { native: true } }
+    };
+
+    // ── guides
+    const catLabel = { living: 'Living with cancer', stage4: 'Stage IV', nutrition: 'Nutrition' };
+    const art = s.articleId ? D.guides.find(g => g.id === s.articleId) : null;
+    const resCats = ['All', 'Helplines', 'Financial & legal', 'Palliative & hospice', 'Clinical trials', 'Caregivers', 'Colorado'];
+    const guideVals = {
+      guideTabsEl, noArticle: !art, hasArticle: !!art, isStage4Tab: s.guideTab === 'stage4',
+      guideList: D.guides.filter(g => g.cat === s.guideTab).map(g => ({ ...g, open: () => this.openArticle(g.id), aria: 'Read guide: ' + g.title, savedMark: s.savedGuides.includes(g.id) ? ' · Saved' : '' })),
+      resChips: resCats.map(c => this.chip(c, s.resCat === c, () => this.setState({ resCat: c }))),
+      resList: D.resources.filter(r => s.resCat === 'All' || r.cat === s.resCat).map(r => ({ ...r, hasPhone: !!r.phone, tel: 'tel:' + (r.phone || '').replace(/[^0-9]/g, ''), callLabel: 'Call ' + r.name + ' at ' + r.phone, href: 'https://' + r.web })),
+      closeArticle: () => this.setState({ articleId: null }),
+      article: art ? {
+        ...art, catLabel: catLabel[art.cat],
+        sections: art.sections.map(x => ({ h: x.h, paras: x.p.filter(Boolean), list: x.list || [], hasList: !!(x.list && x.list.length) })),
+        saveLabel: s.savedGuides.includes(art.id) ? 'Saved' : 'Save', pressed: s.savedGuides.includes(art.id) ? 'true' : 'false',
+        toggleSave: () => { const on = s.savedGuides.includes(art.id); this.setState({ savedGuides: on ? s.savedGuides.filter(x => x !== art.id) : [...s.savedGuides, art.id] }); this.toast(on ? 'Removed from saved guides.' : 'Saved. You’ll find it marked in the guide list.'); },
+        copyQuestions: () => this.copy(art.title + '\n' + art.ask.map((q, i) => (i + 1) + '. ' + q).join('\n'), 'Questions copied. Paste them into your notes for the next visit.')
+      } : { sections: [], ask: [] }
+    };
+
+    // ── recipes
+    const rq = s.recipeQuery.trim().toLowerCase();
+    const mdbAll = [...s.mdb, ...Object.values(s.favMeals).filter(m => !s.mdb.some(x => x.id === m.id))];
+    const pool = [...(s.recipeSource === 'mealdb' ? [] : D.recipes), ...(s.recipeSource === 'curated' ? [] : mdbAll)];
+    const isFav = r => s.favs.includes(r.id);
+    const favCount = [...D.recipes, ...mdbAll].filter(isFav).length;
+    const favUi = r => { const on = isFav(r); return { isFav: on, favPressed: on ? 'true' : 'false', favFill: on ? 'currentColor' : 'none', favAria: (on ? 'Remove ' : 'Add ') + r.title + (on ? ' from favorites' : ' to favorites'), favLabel: on ? 'Favorited' : 'Favorite', toggleFav: () => this.toggleFav(r),
+      favSx: { bgcolor: 'var(--color-bg)', color: on ? 'var(--color-accent)' : 'var(--color-text)', border: '2px solid var(--color-divider)', '&:hover': { bgcolor: 'var(--color-surface)' } } }; };
+    const recipes = pool.filter(r => (!s.favOnly || isFav(r)) && (s.recipeTag === 'All' || r.tags.includes(s.recipeTag)) && (!rq || (r.title + ' ' + r.ingredients.join(' ') + ' ' + r.tags.join(' ') + ' ' + (r.category || '') + ' ' + (r.area || '')).toLowerCase().includes(rq)));
+    const rc = s.recipeId ? (D.recipes.find(r => r.id === s.recipeId) || mdbAll.find(r => r.id === s.recipeId)) : null;
+    const wantsMdb = s.recipeSource !== 'curated';
+    const recipeVals = {
+      recipeQuery: s.recipeQuery, onRecipeQuery: this.onRecipeQuery, searchProps: adorn('search'),
+      recipeChips: ['All', 'Nausea', 'Low appetite', 'Mouth sores', 'Taste changes', 'High protein', 'Hydration', 'Constipation'].map(c => this.chip(c, s.recipeTag === c, () => this.setState({ recipeTag: c }))),
+      favOnly: s.favOnly, favCount, favOnlyFill: s.favOnly ? 'currentColor' : 'none', favOnlyAria: 'Show favorites only, ' + favCount + ' saved', toggleFavOnly: () => this.setState({ favOnly: !s.favOnly }),
+      sxCardRel: { position: 'relative' },
+      recipeEmptyText: s.favOnly && !favCount ? 'No favorites yet. Tap the heart on any recipe to save it here.' : 'No recipes match that search.',
+      recipeSource: s.recipeSource, setRecipeSource: (e, val) => val && this.setState({ recipeSource: val }),
+      recipeCountText: recipes.length + (recipes.length === 1 ? ' recipe' : ' recipes') + (wantsMdb && s.mdbStatus === 'done' ? ' · ' + recipes.filter(r => r.source === 'mealdb').length + ' from TheMealDB' : ''),
+      mdbBusy: wantsMdb && (s.mdbStatus === 'loading' || s.mdbSearching), mdbBusyText: s.mdbSearching ? 'Searching TheMealDB for “' + s.recipeQuery.trim() + '”…' : 'Loading recipes from TheMealDB…',
+      mdbError: wantsMdb && s.mdbStatus === 'error', retryMealdb: () => this.loadMealdb(true),
+      mdbSkeletons: wantsMdb && s.mdbStatus === 'loading', skel6: [1, 2, 3, 4, 5, 6], sxSkelImg: { width: '100%', height: 'auto', aspectRatio: '4 / 3' },
+      recipeList: recipes.map(r => r.source === 'mealdb'
+        ? { ...r, ...favUi(r), slotId: 'recipe-' + r.id, sourceLabel: 'TheMealDB', sourceInk: 'var(--color-neutral-700)', meta: [r.category, r.area].filter(Boolean).join(' · ') + ' · ' + r.ingredients.length + ' ingredients', open: () => this.setState({ recipeId: r.id }), aria: 'Open recipe: ' + r.title + ', from TheMealDB' }
+        : { ...r, ...favUi(r), slotId: 'recipe-' + r.id, sourceLabel: 'Companion pick', sourceInk: 'var(--color-accent-700)', meta: r.minutes + ' min · serves ' + r.serves + ' · ' + r.nutrition.protein + 'g protein', open: () => this.setState({ recipeId: r.id }), aria: 'Open recipe: ' + r.title }),
+      recipeEmpty: !recipes.length && !(wantsMdb && (s.mdbStatus === 'loading' || s.mdbSearching)), clearRecipeFilters: () => this.setState({ recipeTag: 'All', recipeQuery: '', recipeSource: 'all', favOnly: false }),
+      recipeOpen: !!rc, closeRecipe: () => this.setState({ recipeId: null }),
+      recipe: rc && rc.source === 'mealdb' ? { ...rc, ...favUi(rc), isMealdb: true, isCurated: false, slotId: 'recipe-' + rc.id, hasSource: !!rc.sourceUrl, hasVideo: !!rc.youtube,
+          stats: [{ k: 'Category', v: rc.category || '–' }, { k: 'Cuisine', v: rc.area || '–' }, { k: 'Ingredients', v: rc.ingredients.length }, { k: 'Steps', v: rc.steps.length }],
+          steps: rc.steps.map((x, i) => ({ n: String(i + 1).padStart(2, '0'), t: x })), nutrition: [] }
+      : rc ? { ...rc, ...favUi(rc), isCurated: true, isMealdb: false, slotId: 'recipe-' + rc.id, stats: [{ k: 'Time', v: rc.minutes + ' min' }, { k: 'Serves', v: rc.serves }, { k: 'Calories', v: rc.nutrition.cal }, { k: 'Protein', v: rc.nutrition.protein + 'g' }],
+        steps: rc.steps.map((x, i) => ({ n: String(i + 1).padStart(2, '0'), t: x })),
+        nutrition: [['Calories', rc.nutrition.cal + ' kcal'], ['Protein', rc.nutrition.protein + ' g'], ['Carbohydrate', rc.nutrition.carbs + ' g'], ['Fat', rc.nutrition.fat + ' g'], ['Fiber', rc.nutrition.fiber + ' g']].map(([k, val]) => ({ k, v: val })) } : { tags: [], stats: [], ingredients: [], steps: [], nutrition: [], isCurated: false, isMealdb: false }
+    };
+
+    // ── stories
+    const sq = s.storyQuery.trim().toLowerCase();
+    const sf = s.storyFilter;
+    const stories = D.stories.filter(x => (sf === 'All' || (sf === 'Stage IV' ? x.stage4 : sf === 'Public figures' ? x.real : sf === 'Caregivers' ? x.role === 'Caregiver' : x.type === sf)) && (!sq || (x.name + ' ' + x.type + ' ' + x.place + ' ' + x.quote + ' ' + x.story).toLowerCase().includes(sq)));
+    const tagsFor = x => x.real ? [x.type, x.stage4 ? 'Stage IV' : null, x.outcome].filter(Boolean) : [x.type, x.stage4 ? 'Stage IV' : null, x.role === 'Caregiver' ? 'Caregiver' : null, x.role === 'Caregiver' ? 'Caregiving ' + x.years + (x.years === 1 ? ' year' : ' years') : x.years + (x.years === 1 ? ' year' : ' years') + ' since diagnosis'].filter(Boolean);
+    const so = s.storyId ? D.stories.find(x => x.id === s.storyId) : null;
+    const storyVals = {
+      storyQuery: s.storyQuery, onStoryQuery: e => this.setState({ storyQuery: e.target.value, storyCount: 9 }),
+      storyChips: ['All', 'Public figures', 'Stage IV', 'Caregivers', 'Breast', 'Lung', 'Colorectal', 'Prostate', 'Ovarian', 'Pancreatic', 'Melanoma'].map(c => this.chip(c, sf === c, () => this.setState({ storyFilter: c, storyCount: 9 }))),
+      storyCountText: 'Showing ' + Math.min(s.storyCount, stories.length) + ' of ' + stories.length + ' stories',
+      storyList: stories.slice(0, s.storyCount).map(x => ({ ...x, excerpt: x.story.length > 150 ? x.story.slice(0, x.story.lastIndexOf(' ', 150)) + '…' : x.story, real: !!x.real, notReal: !x.real, meta: x.real ? 'Diagnosed at ' + x.age + ' · ' + x.place : x.age + ' · ' + x.place, tags: tagsFor(x), open: () => this.setState({ storyId: x.id }), aria: 'Read ' + x.name + '’s story' })),
+      storyEmpty: !stories.length, clearStoryFilters: () => this.setState({ storyFilter: 'All', storyQuery: '' }),
+      storyHasMore: stories.length > s.storyCount, storyLoading: s.storyLoading, loadMoreLabel: s.storyLoading ? 'Loading…' : 'Load more stories',
+      loadMoreStories: () => { this.setState({ storyLoading: true }); setTimeout(() => this.setState(st => ({ storyLoading: false, storyCount: st.storyCount + 9 })), 600); },
+      storyOpen: !!so, closeStory: () => this.setState({ storyId: null }),
+      story: so ? { ...so, real: !!so.real, firstName: so.name.split(' ')[0], meta: so.real ? 'Diagnosed at ' + so.age + ' · ' + so.place : storyMeta(so), tags: tagsFor(so) } : { tags: [], real: false }
+    };
+
+    // ── groups
+    const c = s.grpCenter, radius = Number(s.grpRadius);
+    const results = c ? D.groups.map(g => { const p = g.city ? D.places[g.city] : null; return { ...g, place: p, dist: p ? this.miles(c, p) : null }; })
+      .filter(g => (s.grpFormat === 'any' || (s.grpFormat === 'inperson' ? g.format !== 'Virtual' : g.format !== 'In person')) && (g.dist == null || g.dist <= radius) && (s.grpFocus === 'All' || g.focus.includes(s.grpFocus)))
+      .sort((a, b) => (a.dist == null ? 9999 : a.dist) - (b.dist == null ? 9999 : b.dist)) : [];
+    const groupVals = {
+      grpQuery: s.grpQuery, onGrpQuery: e => this.setState({ grpQuery: e.target.value, grpFieldErr: '' }), hasGrpFieldErr: !!s.grpFieldErr,
+      grpHelper: s.grpFieldErr || 'For example 80218, Boulder, or Colorado Springs', pinProps: adorn('pin'), sxTall: { height: 56, minWidth: 120 },
+      grpRadius: s.grpRadius, onGrpRadius: e => this.setState({ grpRadius: e.target.value }), nativeSelectProps: remVals.nativeSelectProps,
+      grpFormat: s.grpFormat, setGrpFormat: (e, val) => val && this.setState({ grpFormat: val }),
+      focusChips: ['All', 'Stage IV', 'Caregivers', 'Breast', 'Lung', 'Prostate', 'Colorectal', 'Spanish-language', 'Young adults'].map(f => this.chip(f, s.grpFocus === f, () => this.setState({ grpFocus: f }))),
+      searchGroups: this.searchGroups, retryGroups: () => this.searchGroups(null),
+      quickPicks: ['Denver', 'Boulder', 'Colorado Springs', 'Fort Collins', 'Grand Junction', '81301'].map(q => ({ label: q, pick: () => this.searchGroups(null, q) })),
+      grpIdle: s.grpStatus === 'idle', grpLoading: s.grpStatus === 'loading', grpError: s.grpStatus === 'error', grpDone: s.grpStatus === 'done', grpErr: s.grpErr,
+      grpEmpty: s.grpStatus === 'done' && !results.length,
+      grpCountText: c ? results.length + (results.length === 1 ? ' group' : ' groups') + (radius >= 300 ? ' statewide' : ' within ' + radius + ' miles of ' + c.label) : '',
+      widenGroups: () => this.setState({ grpRadius: '300', grpFormat: 'any', grpFocus: 'All' }),
+      grpResults: results.map(g => {
+        const saved = s.savedGroups.includes(g.id), joined = s.joined.includes(g.id);
+        return { ...g, distLabel: g.dist == null ? 'Online' : g.dist < 3 ? g.place.label : Math.round(g.dist) + ' mi · ' + g.place.label, saved, pressed: saved ? 'true' : 'false', saveLabel: saved ? 'Saved' : 'Save', joined, joinLabel: joined ? 'Request sent' : 'Ask to join',
+          toggleSave: () => { this.setState(st => ({ savedGroups: saved ? st.savedGroups.filter(x => x !== g.id) : [...st.savedGroups, g.id] })); this.toast(saved ? 'Removed from saved groups.' : 'Saved ' + g.name + '.'); },
+          join: () => { this.setState(st => ({ joined: [...st.joined, g.id] })); this.toast('Request sent to ' + g.name + '. Facilitators usually reply within two days.'); } };
+      })
+    };
+
+    return { ...base, radiusSelectProps, repeatSelectProps, ...todayVals, ...journalVals, ...remVals, ...guideVals, ...recipeVals, ...storyVals, ...groupVals, toastEl, bottomNavEl };
+  }
+}
+</script>
+</body>
+</html>
