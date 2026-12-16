@@ -22,7 +22,7 @@ export interface RemDialogState { open: boolean; editing: Reminder | null; type:
 type LoadStatus = 'idle' | 'loading' | 'done' | 'error';
 
 const DEFAULT_PROFILE: Person = { name: 'Stephanie Gregory', email: 'stephanie.gregory@example.com', avatar: null };
-const DEFAULT_CAREGIVER: Person = { name: 'Marco Gregory', email: 'marco.gregory@example.com', avatar: null };
+const DEFAULT_CAREGIVER: Person = { name: 'Tisha Leggett', email: 'tisha.leggett@example.com', avatar: null };
 
 const params = new URLSearchParams(window.location.search);
 /** `?simulateErrors=1` makes the first check-in save, recipe load and group search fail, to exercise error states. */
