@@ -125,8 +125,9 @@ export function Photo({ src, alt, credit, creditHref }: { src: string; alt: stri
         <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       ) : (
-        <div role="img" aria-label={alt} style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: muted }}>
+        <div role="img" aria-label={alt + ' (photo unavailable)'} style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, color: muted }}>
           <Icon icon="utensils" size={28} />
+          <span style={{ fontSize: 12, fontWeight: 600 }}>Photo unavailable</span>
         </div>
       )}
       {credit && src && !failed && (
