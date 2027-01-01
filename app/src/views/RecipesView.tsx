@@ -110,7 +110,7 @@ export function RecipesView() {
           const isMdb = r.source === 'mealdb';
           return (
             <Card key={r.id} sx={{ position: 'relative' }}>
-              <Photo src={r.photo} alt={r.title} credit={r.credit} creditHref={r.creditHref} grayscale />
+              <Photo src={r.photo} alt={r.title} credit={r.credit} creditHref={r.creditHref} />
               <div style={{ position: 'absolute', top: 8, right: 8, zIndex: 2 }}><FavButton recipe={r} /></div>
               <CardActionArea onClick={() => setOpenId(r.id)} aria-label={'Open recipe: ' + r.title + (isMdb ? ', from TheMealDB' : '')}>
                 <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>

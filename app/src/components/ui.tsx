@@ -117,12 +117,12 @@ export function PainEnergyBars({ days, height, gap, label, barWidth, labelSize, 
 }
 
 /** A 4:3 photo with an attribution chip in the corner and a quiet placeholder if it fails to load. */
-export function Photo({ src, alt, credit, creditHref, grayscale }: { src: string; alt: string; credit?: string; creditHref?: string; grayscale?: boolean }) {
+export function Photo({ src, alt, credit, creditHref }: { src: string; alt: string; credit?: string; creditHref?: string }) {
   const [failed, setFailed] = useState(false);
   return (
     <Box sx={{ position: 'relative', aspectRatio: '4 / 3', width: '100%', overflow: 'hidden', bgcolor: 'var(--color-surface)' }}>
       {src && !failed ? (
-        <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className={grayscale ? 'grayscale' : undefined}
+        <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       ) : (
         <div role="img" aria-label={alt} style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: muted }}>

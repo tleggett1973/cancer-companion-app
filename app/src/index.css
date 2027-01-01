@@ -23,8 +23,5 @@ a { color: var(--color-accent-700); }
 a:hover { color: var(--color-accent); }
 ::selection { background: var(--color-accent-100); }
 
-/* Content photographs print in black and white. */
-.grayscale { filter: grayscale(1) contrast(1.08); }
-
 .skip-link { position: fixed; left: -9999px; top: 8px; z-index: 2000; background: var(--color-text); color: var(--color-bg); padding: 10px 14px; font-weight: 700; text-decoration: none; }
 .skip-link:focus { left: 8px; color: var(--color-bg); }
